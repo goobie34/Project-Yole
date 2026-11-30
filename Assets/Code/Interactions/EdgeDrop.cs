@@ -15,6 +15,8 @@ public class EdgeDrop : MonoBehaviour
     [SerializeField] private LayerMask objectLayer;
     [SerializeField] private LayerMask groundLayer;
 
+    private LayerMask landingLayer;
+
     [SerializeField] private float minJumpDuration = 0.2f;
     [SerializeField] private float maxJumpDuration = 0.6f;
     [SerializeField] private float jumpHeight = 0.3f;
@@ -25,6 +27,7 @@ public class EdgeDrop : MonoBehaviour
     private void Awake()
     {
         controller = GetComponent<NavCharController>();
+        landingLayer = objectLayer | groundLayer;
     }
 
     private void Update()
@@ -66,7 +69,7 @@ public class EdgeDrop : MonoBehaviour
 
         Vector3 origin = edgePosition + direction * dropCheckDistance + Vector3.up * 0.2f;
 
-        if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, maxDropHeight + 0.2f, groundLayer, QueryTriggerInteraction.Ignore)) return false;
+        if (!Physics.Raycast(origin, Vector3.down, out RaycastHit hit, maxDropHeight + 0.2f, landingLayer, QueryTriggerInteraction.Ignore)) return false;
 
         float dropHeight = edgePosition.y - hit.point.y;
 

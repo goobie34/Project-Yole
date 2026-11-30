@@ -36,7 +36,7 @@ public class PlayerCarryController : MonoBehaviour
     [SerializeField]
     private LayerMask obstacleMask;
     [SerializeField]
-    private float placementPadding = 0.05f;
+    private float placementPadding = 0f;
 
     [Header("Stacking")]
     [SerializeField]
@@ -132,40 +132,26 @@ public class PlayerCarryController : MonoBehaviour
             root.localRotation = Quaternion.identity;
         }
     }
-
+        
     public bool TryDrop()
     {
-        if (!IsCarrying || IsDropping || (carryAnimation != null && carryAnimation.IsAnimating)) return false;
-        
         ObjectSelector objectSelector = GetComponent<ObjectSelector>();
+
         if (objectSelector != null) dropRotation = objectSelector.RotationAmount();
 
         Vector3 dropPosition = transform.position + Quaternion.Euler(0f, dropRotation, 0f) * Vector3.forward * dropDistance;
 
-        Vector3 rayOrigin = dropPosition + Vector3.up * groundCheckHeight;
+        return TryDropAtPosition(dropPosition);
+    }
 
-        if (!TryFindGround(rayOrigin, out RaycastHit hit)) return false;
+    public bool TryDropAtPosition(Vector3 dropPosition)
+    {
+        if (!IsCarrying || IsDropping || (carryAnimation != null && carryAnimation.IsAnimating)) return false;
+
+        if (!TryGetPlacementPosition(dropPosition, out Vector3 position)) return false;
 
         Transform droppedObject = carriedObject;
-
-        Collider objectCollider = droppedObject.GetComponentInChildren<Collider>();
-
-        float bottomOffset = objectCollider != null ? droppedObject.position.y - objectCollider.bounds.min.y : 0f;
-        Vector3 position = hit.point + Vector3.up * (bottomOffset + placementPadding);
-
-        if (objectCollider != null)
-        {
-            Vector3 center = position + (objectCollider.bounds.center - droppedObject.position);
-
-            Collider[] overlaps = Physics.OverlapBox(center, objectCollider.bounds.extents * 0.95f, Quaternion.identity, obstacleMask, QueryTriggerInteraction.Ignore);
-
-            foreach (Collider overlap in overlaps)
-            {
-                if (overlap.transform == droppedObject || overlap.transform.IsChildOf(droppedObject)) continue;
-                Debug.LogWarning("Cannot drop object: Placement blocked by " + overlap.name);
-                return false;
-            }
-        }
+        Collider objectCollider = droppedObject.GetComponent<Collider>();
 
         IsDropping = true;
         System.Action complete = () =>
@@ -205,18 +191,62 @@ public class PlayerCarryController : MonoBehaviour
         return true;
     }
 
+    private bool TryGetPlacementPosition(Vector3 targetPosition, out Vector3 position)
+    {
+        position = targetPosition;
+        if (!IsCarrying) return false;
+
+        Vector3 rayOrigin = targetPosition + Vector3.up * groundCheckHeight;
+
+        if (!TryFindGround(rayOrigin, out RaycastHit hit)) return false;
+
+        Collider objectCollider = carriedObject.GetComponent<Collider>();
+        float bottomOffset = objectCollider != null ? carriedObject.position.y - objectCollider.bounds.min.y : 0f;
+
+        position = hit.point + Vector3.up * (bottomOffset + placementPadding);
+
+        if (objectCollider == null) return true;
+
+        Vector3 center = position + (objectCollider.bounds.center - carriedObject.position);
+
+        Collider[] overlaps = Physics.OverlapBox(center, objectCollider.bounds.extents * 0.95f, Quaternion.identity, obstacleMask, QueryTriggerInteraction.Ignore);
+
+        foreach (Collider overlap in overlaps)
+        {
+            if (BelongsTo(overlap.transform, carriedObject))
+                continue;
+
+            return false;
+        }
+
+        return true;
+    }
+
     public bool TryStack(Stackable other)
     {
         if (!IsCarrying || IsDropping || (carryAnimation != null && carryAnimation.IsAnimating)) return false;
 
         if (other == null) return false;
 
+        //Debug.Log("Trying to stack on: " + other.name);
+
         if (IsStackTooTall(other.StackPoint))
         {
+            Debug.Log("Stack is too tall");
             return false;
         }
 
-        if (other.StackPoint == null || other.HasAbove()) return false;
+        if (other.StackPoint == null)
+        {
+            Debug.Log("No stackpoint");
+            return false;
+        }
+
+        if (other.HasAbove())
+        {
+            Debug.Log("Selected object already has an object above");
+            return false;
+        }
 
         Vector3 dropPosition = other.StackPoint.position;
 
@@ -347,6 +377,90 @@ public class PlayerCarryController : MonoBehaviour
             playerTransform.position = hit.position;
             Debug.Log("Player pushed out of dropped box.");
         }
+    }
+
+    private Vector3[] GetPositionsAroundStack(Collider stackCollider, Collider carriedCollider, Vector3 aimPosition)
+    {
+        Bounds stackBounds = stackCollider.bounds;
+        Bounds carriedBounds = carriedCollider.bounds;
+
+        Vector3 offset = carriedBounds.center - carriedObject.position;
+
+        float xMin = stackBounds.min.x - carriedBounds.extents.x - placementPadding - offset.x;
+
+        float xMax = stackBounds.max.x + carriedBounds.extents.x + placementPadding - offset.x;
+
+        float zMin = stackBounds.min.z - carriedBounds.extents.z - placementPadding - offset.z;
+
+        float zMax = stackBounds.max.z + carriedBounds.extents.z + placementPadding - offset.z;
+
+        return new Vector3[]
+        {
+            new Vector3(xMin, aimPosition.y, aimPosition.z),
+            new Vector3(xMax, aimPosition.y, aimPosition.z),
+            new Vector3(aimPosition.x, aimPosition.y, zMin),
+            new Vector3(aimPosition.x, aimPosition.y, zMax)
+        };
+    }
+
+    public bool TryGetAimedPosition(Vector3 aimDirection, out Vector3 targetPosition)
+    {
+        Vector3 aimPosition = transform.position + aimDirection * dropDistance;
+
+        targetPosition = aimPosition;
+
+        if (!IsCarrying || IsDropping) return false;
+
+        if (TryGetPlacementPosition(aimPosition, out targetPosition)) return true;
+
+        Collider carriedCollider = carriedObject.GetComponentInChildren<Collider>();
+
+        if (carriedCollider == null) return false;
+
+        Bounds carriedBounds = carriedCollider.bounds;
+
+        Vector3 centerOffset = carriedBounds.center - carriedObject.position;
+
+        Vector3 searchCenter = aimPosition + new Vector3(centerOffset.x, 0, centerOffset.z);
+
+        Vector3 searchExtents = new Vector3(carriedBounds.extents.x + placementPadding, groundCheckHeight, carriedBounds.extents.z + placementPadding);
+
+        Collider[] hits = Physics.OverlapBox(searchCenter, searchExtents, Quaternion.identity, obstacleMask, QueryTriggerInteraction.Ignore);
+
+        float bestDistance = float.MaxValue;
+        bool foundPosition = false;
+
+        targetPosition = aimPosition;
+
+        foreach (Collider hit in hits)
+        {
+            if (BelongsTo(hit.transform, carriedObject)) continue;
+
+            Stackable stackable = hit.GetComponent<Stackable>();
+
+            if (stackable == null) continue;
+
+            Vector3[] candidates = GetPositionsAroundStack(hit, carriedCollider, aimPosition);
+
+            foreach (Vector3 candidate in candidates)
+            {
+                if (!TryGetPlacementPosition(candidate, out Vector3 validPosition)) continue;
+
+                Vector3 difference = candidate - aimPosition;
+                difference.y = 0f;
+
+                float distance = difference.sqrMagnitude;
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    targetPosition = validPosition;
+                    foundPosition = true;
+                }
+            }
+        }
+
+        return foundPosition;
     }
 
     private void OnDrawGizmosSelected()

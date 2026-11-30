@@ -6017,13 +6017,21 @@ PrefabInstance:
       value: PlayerController
       objectReference: {fileID: 0}
     - target: {fileID: 3434145828177280616, guid: 98558460e868b7e468b39d1e4143a044, type: 3}
+      propertyPath: dropDistance
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3434145828177280616, guid: 98558460e868b7e468b39d1e4143a044, type: 3}
       propertyPath: reachableHeight
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 4337116593319770146, guid: 98558460e868b7e468b39d1e4143a044, type: 3}
       propertyPath: cameraTransform
       value: 
       objectReference: {fileID: 2145785066}
+    - target: {fileID: 6425881316717531141, guid: 98558460e868b7e468b39d1e4143a044, type: 3}
+      propertyPath: range
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -6406,7 +6414,7 @@ MonoBehaviour:
   edgeCheckDistance: 0.15
   dropCheckDistance: 1
   minDropHeight: 0.35
-  maxDropHeight: 3
+  maxDropHeight: 5
   sampleDistance: 0.2
   objectLayer:
     serializedVersion: 2
