@@ -41,11 +41,14 @@ public class NavCharController : MonoBehaviour
     private Vector2 movementInput;
     public Vector3 currentVelocity;
 
+    private PlayerCarryController controller;
+    [SerializeField] float dropStopSpeed = 25f; 
+
     public Vector3 CurrentVelocity => currentVelocity;
 
     private void Start()
     {
-      
+        controller = GetComponent<PlayerCarryController>();
 
         bool found = NavMesh.SamplePosition(transform.position, out NavMeshHit hit, 5f, NavMesh.AllAreas);
 
@@ -80,6 +83,19 @@ public class NavCharController : MonoBehaviour
     {
         if (cameraTransform == null)
             return;
+
+        if (controller != null && controller.IsDropping)
+        {
+            edgePushTimer = 0;
+
+            currentVelocity = Vector3.Lerp(currentVelocity, Vector3.zero, Time.deltaTime * dropStopSpeed);
+
+            if (currentVelocity.magnitude < 0.001f) currentVelocity = Vector3.zero;
+
+            MoveOnNavMesh(currentVelocity, false);
+            return;
+        }
+
 
         //Handle edge push
         if (edgePushTimer > 0f)

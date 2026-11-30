@@ -228,18 +228,6 @@ public class PlayerCarryController : MonoBehaviour
 
         if (stackable == null) return false;
 
-        //if (objectCollider != null)
-        //{
-        //    Collider[] overlaps = Physics.OverlapBox(dropPosition, objectCollider.bounds.extents * 0.95f, Quaternion.identity, obstacleMask, QueryTriggerInteraction.Ignore);
-
-        //    foreach (Collider overlap in overlaps)
-        //    {
-        //        if (overlap.transform == droppedObject || overlap.transform.IsChildOf(droppedObject)) continue;
-        //        Debug.LogWarning("Cannot drop object: Placement blocked by " + overlap.name);
-        //        return false;
-        //    }
-        //}
-
         IsDropping = true;
         System.Action complete = () =>
         {
