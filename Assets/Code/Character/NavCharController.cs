@@ -244,6 +244,24 @@ public class NavCharController : MonoBehaviour
 
     }
 
+    public bool TryTeleportTo(Vector3 destination, Quaternion rotation, float searchRadius = 0.75f, float maxVerticalSnapDistance = 0.5f)
+    {
+        if (!isActiveAndEnabled) return false;
+
+        if (!NavMesh.SamplePosition(destination, out NavMeshHit hit, Mathf.Max(0.01f, searchRadius), NavMesh.AllAreas) || Mathf.Abs(hit.position.y - destination.y) > Mathf.Max(0f, maxVerticalSnapDistance))
+        {
+            Debug.LogWarning("Teleport failed: put the arrival point near the destination NavMesh.", this);
+            return false;
+        }
+
+        movementInput = Vector2.zero;
+        currentVelocity = Vector3.zero;
+        edgePushTimer = 0f;
+        edgePushDirection = Vector3.zero;
+        transform.SetPositionAndRotation(hit.position, rotation);
+        return true;
+    }
+
     public void Move(Vector2 movementVector)
     {
         movementInput = Vector2.ClampMagnitude(movementVector, 1f);
