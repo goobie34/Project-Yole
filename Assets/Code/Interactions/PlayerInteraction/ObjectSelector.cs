@@ -14,6 +14,18 @@ public class ObjectSelector : MonoBehaviour
     [SerializeField] private float returnDelay = 1f;
     private float lastLookTime = 0f;
 
+    public float RotationAmount() 
+    {
+        if (playerInteractor == null) return pointerTransform.eulerAngles.y;
+
+        if (!playerInteractor.IsAiming && Time.time - lastLookTime >= returnDelay && !(Mouse.current?.leftButton.isPressed ?? false))
+        {
+            return transform.eulerAngles.y;
+        }
+
+        return pointerTransform.eulerAngles.y;
+    }
+
     [SerializeField] private MeshRenderer pointer;
     [SerializeField] private float fadeSpeed = 5f;
 
@@ -26,8 +38,13 @@ public class ObjectSelector : MonoBehaviour
 
     public IInteractable SelectedInteractable {  get { return currentInteractable; } }
 
+    [SerializeField] private PlayerInteractor playerInteractor;
+    public Vector3 AimDirection => searchDirection;
+
     private void Start()
     {
+        if (playerInteractor == null) playerInteractor = GetComponent<PlayerInteractor>();
+
         propertyBlock = new MaterialPropertyBlock();
         pointerColor = pointer.sharedMaterial.GetColor("_BaseColor");
         UpdatePointerMaterial();
@@ -99,9 +116,9 @@ public class ObjectSelector : MonoBehaviour
 
         Vector3 mouseMovement = new Vector3(lookInput.x, 0f, lookInput.y);
 
-        float rotationAmount = Vector3.Cross(targetDirection, mouseMovement).y;
+        float rotation = Vector3.Cross(targetDirection, mouseMovement).y;
 
-        targetDirection = Quaternion.Euler(0f, rotationAmount * mouseSensitivity, 0f) * targetDirection;
+        targetDirection = Quaternion.Euler(0f, rotation * mouseSensitivity, 0f) * targetDirection;
 
         targetDirection.Normalize();
 
@@ -115,7 +132,7 @@ public class ObjectSelector : MonoBehaviour
         defaultDirection.y = 0f;
         defaultDirection.Normalize();
 
-        if (Time.time - lastLookTime >= returnDelay && !Mouse.current.leftButton.isPressed)
+        if (!playerInteractor.IsAiming && Time.time - lastLookTime >= returnDelay && !(Mouse.current?.leftButton.isPressed ?? false))
         {
             targetDirection = defaultDirection;
             targetAlpha = 0f;
@@ -145,6 +162,8 @@ public class ObjectSelector : MonoBehaviour
             if (interactable.IsCurrentlyInteractable == false) continue;
 
             Vector3 direction = c.ClosestPoint(transform.position) - transform.position;
+
+            //direction.y = 0f;
 
             if (direction.sqrMagnitude < 0.001f) continue;
 

@@ -19,7 +19,7 @@ public class Carrying : State
         if (ctx.dropPressed)
         {
             ctx.dropPressed = false;
-            ctx.carryController.TryDrop();
+            //ctx.carryController.TryDrop();
 
             //if (ctx.carryController.TryDrop()) return ((PlayerRoot)Parent).Grounded;
         }
