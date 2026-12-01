@@ -428,12 +428,25 @@ MonoBehaviour:
       Data3: -745548358
       Data4: -1191301033
     Path: event:/SFX/sfx_boat_travel
+  splashEvent:
+    Guid:
+      Data1: -1925568864
+      Data2: 1208123414
+      Data3: 633268356
+      Data4: -466182130
+    Path: event:/SFX/sfx_boat_travel_splash
   velocityParameterString: velocity
   submersionParameterString: submersion
+  submersionSpeedParameterString: submersion_speed
+  sailTensionParameterString: sail_tension
   maxVelocity: 22
   minSubmersion: 0
   maxSubmersion: 1
-  debugFMODParameterValues: 0
+  maxSubmersionSpeed: 8
+  fmodVelocity: 0
+  fmodSubmersion: 0
+  fmodSubmersionSpeed: 0
+  fmodSailTension: 0
 --- !u!114 &8618758049637909223
 MonoBehaviour:
   m_ObjectHideFlags: 0
