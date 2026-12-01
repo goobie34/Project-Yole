@@ -6,7 +6,7 @@ using UnityEngine.UIElements;
 public class EnemyChaseVelocity : MonoBehaviour
 {
     private Rigidbody rigidBody;
-    public Transform target;
+    private Transform target;
     public float maxSpeed;
     public float maxSteering;
     public float threshold_One;
@@ -32,6 +32,13 @@ public class EnemyChaseVelocity : MonoBehaviour
 
     void FixedUpdate()
     {
+        target = GetTargetPlayerBoat();
+        if (target == null)
+        {
+            isChasing = false;
+            chaseTimer = 0f;
+        }
+
         if (isChasing)
         {
             rigidBody.AddForce(SeekBehavior(target.position, maxSpeed, maxSteering), ForceMode.Acceleration);
@@ -42,6 +49,14 @@ public class EnemyChaseVelocity : MonoBehaviour
 
     private void StateMachine()
     {
+        target = GetTargetPlayerBoat();
+        if(target == null)
+        {
+            isChasing = false;
+            chaseTimer = 0f;
+            return;
+        }
+
         var distance = Vector3.Distance(rigidBody.position, target.position);
 
         if (threshold_One > distance)
@@ -89,6 +104,19 @@ public class EnemyChaseVelocity : MonoBehaviour
         var pos = rigidBody.position;
         pos.y = targetHeight;
         rigidBody.position = pos;
+    }
+
+    public Transform GetTargetPlayerBoat()
+    {
+        if (PlayerManagerServiceLocator.Instance == null) return null;
+
+        if (!PlayerManagerServiceLocator.Instance.TryGet(out var playerManager)) return null;
+
+        var boat = playerManager.GetBoatPlayer;
+
+        if (boat == null) return null;
+
+        return boat.transform;
     }
 }
 
