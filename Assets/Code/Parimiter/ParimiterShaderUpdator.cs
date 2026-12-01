@@ -1,4 +1,5 @@
 using UnityEngine;
+using static UnityEngine.UI.Image;
 
 public class ParimiterShaderUpdator : MonoBehaviour
 {
@@ -6,6 +7,12 @@ public class ParimiterShaderUpdator : MonoBehaviour
     void Start()
     {
         
+    }
+
+    private void OnDisable()
+    {
+        Shader.SetGlobalFloat("_ParimiterRadius", -1);
+        Shader.SetGlobalVector("_ParimiterOrigin", Vector3.zero);
     }
 
     // Update is called once per frame
@@ -25,4 +32,6 @@ public class ParimiterShaderUpdator : MonoBehaviour
         Shader.SetGlobalFloat("_ParimiterRadius", radius);
         Shader.SetGlobalVector("_ParimiterOrigin", origin);
     }
+
+
 }
