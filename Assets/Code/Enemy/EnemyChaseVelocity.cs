@@ -12,6 +12,11 @@ public class EnemyChaseVelocity : MonoBehaviour
     public float threshold_One;
     public float targetHeight;
 
+    public float stopChaseDelay = 5f;
+
+    private float chaseTimer = 0f;
+    private bool isChasing = false;
+
     void Start()
     {
         if (rigidBody == null)
@@ -22,20 +27,41 @@ public class EnemyChaseVelocity : MonoBehaviour
 
     void Update()
     {
-        rigidBody.AddForce(SeekBehavior(target.position, maxSpeed, maxSteering), ForceMode.Acceleration);
+        StateMachine();
+    }
+
+    void FixedUpdate()
+    {
+        if (isChasing)
+        {
+            rigidBody.AddForce(SeekBehavior(target.position, maxSpeed, maxSteering), ForceMode.Acceleration);
+        }
 
         LerpHeight();
     }
 
     private void StateMachine()
     {
-        var targetPos = target.position;
-        var distance = Vector3.Distance(rigidBody.position, targetPos);
+        var distance = Vector3.Distance(rigidBody.position, target.position);
 
         if (threshold_One > distance)
         {
-
+            // Player is close enough
+            isChasing = true;
+            chaseTimer = 0f;
         }
+        else if (isChasing)
+        {
+            // Player is outside the radius
+            chaseTimer += Time.deltaTime;
+
+            if (chaseTimer >= stopChaseDelay)
+            {
+                isChasing = false;
+                rigidBody.linearVelocity = Vector3.zero;
+            }
+        }
+
     }
 
     private Vector3 SeekBehavior(Vector3 targetPos, float maxSpeed, float maxSteering)
