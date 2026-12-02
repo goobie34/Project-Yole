@@ -13,7 +13,13 @@ public class Climbable : MonoBehaviour
     {
         if (isClimbing) return;
 
-        GameObject player = GameObject.FindGameObjectWithTag("Player");
+        //GameObject player = GameObject.FindGameObjectWithTag("Player");
+
+        if (PlayerManagerServiceLocator.Instance == null) return false;
+
+        if (!PlayerManagerServiceLocator.Instance.TryGet(out var playerManager)) return false;
+
+        GameObject player = playerManager.GetIslandPlayer;
 
         Debug.Log("Player found: " + (player != null));
         Debug.Log("Found Player: " + player.name, player);
