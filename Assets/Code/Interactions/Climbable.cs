@@ -15,9 +15,9 @@ public class Climbable : MonoBehaviour
 
         //GameObject player = GameObject.FindGameObjectWithTag("Player");
 
-        if (PlayerManagerServiceLocator.Instance == null) return false;
+        if (PlayerManagerServiceLocator.Instance == null) return;
 
-        if (!PlayerManagerServiceLocator.Instance.TryGet(out var playerManager)) return false;
+        if (!PlayerManagerServiceLocator.Instance.TryGet(out var playerManager)) return;
 
         GameObject player = playerManager.GetIslandPlayer;
 
@@ -26,7 +26,7 @@ public class Climbable : MonoBehaviour
 
         if (player == null) return;
 
-        player = player.transform.parent.gameObject; // la till detta för annars tog den ett child objekt vid namn "colider" som också hade player taggen, vet inte vad den gör
+        //player = player.transform.parent.gameObject; // la till detta för annars tog den ett child objekt vid namn "colider" som också hade player taggen, vet inte vad den gör
 
         StartCoroutine(ClimbRoutine(player));
     }

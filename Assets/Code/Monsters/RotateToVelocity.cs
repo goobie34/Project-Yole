@@ -19,7 +19,8 @@ public class RotateToVelocity : MonoBehaviour
     void Update()
     {
 
-        
+
+        if (rb.linearVelocity.magnitude <= 0.001f) return;
 
         var look = Quaternion.LookRotation(rb.linearVelocity, Vector3.up);
         var current = rb.rotation;

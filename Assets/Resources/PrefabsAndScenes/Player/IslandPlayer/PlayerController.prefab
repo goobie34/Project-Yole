@@ -98,6 +98,7 @@ GameObject:
   - component: {fileID: 7697333707909890756}
   - component: {fileID: 6425881316717531141}
   - component: {fileID: 3940926278850402394}
+  - component: {fileID: 7468743033741149081}
   m_Layer: 0
   m_Name: PlayerController
   m_TagString: Player
@@ -178,6 +179,7 @@ MonoBehaviour:
   edgePushDuration: 0.15
   edgeBounceThreshold: 5
   currentVelocity: {x: 0, y: 0, z: 0}
+  dropStopSpeed: 25
 --- !u!114 &4153440114252566890
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -259,15 +261,15 @@ MonoBehaviour:
   pushPadding: 0.2
   navMeshSearchRadius: 1
   dropDistance: 2.5
+  dropRotation: 0
   groundCheckHeight: 3
   groundCheckDistance: 6
-  groundMask:
-    serializedVersion: 2
-    m_Bits: 64
+  groundTag: Ground
   obstacleMask:
     serializedVersion: 2
     m_Bits: 128
   placementPadding: 0.05
+  reachableHeight: 2
 --- !u!114 &7562851504090595409
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -281,6 +283,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInteractor
   objectSelector: {fileID: 0}
+  canInteract: 1
+  isDropHeld: 0
+  holdThreshold: 0.5
+  dropPressTime: 0
+  carryController: {fileID: 0}
+  highestClimbableHeight: 1.5
 --- !u!114 &5973139982472982046
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,6 +425,7 @@ MonoBehaviour:
   returnDelay: 0.5
   pointer: {fileID: 6065839609396073773}
   fadeSpeed: 5
+  playerInteractor: {fileID: 0}
 --- !u!114 &3940926278850402394
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -447,6 +456,32 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!114 &7468743033741149081
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877784033745720223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2276247205a400428fc086c6ca653c4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EdgeDrop
+  edgeCheckDistance: 0.15
+  dropCheckDistance: 1.2
+  minDropHeight: 0.35
+  maxDropHeight: 5
+  sampleDistance: 0.2
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  minJumpDuration: 0.2
+  maxJumpDuration: 0.6
+  jumpHeight: 0.3
 --- !u!1 &2983942610157453874
 GameObject:
   m_ObjectHideFlags: 0
