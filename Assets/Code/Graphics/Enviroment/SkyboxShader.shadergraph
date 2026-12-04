@@ -1301,7 +1301,7 @@
         "a": 1.0
     },
     "isMainColor": false,
-    "m_ColorMode": 0
+    "m_ColorMode": 1
 }
 
 {
@@ -2395,6 +2395,31 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector4MaterialSlot",
+    "m_ObjectId": "30bb9dee194d4dc79931f4c115340b06",
+    "m_Id": 3,
+    "m_DisplayName": "BaseColor",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "BaseColor",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0,
+        "w": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.RedirectNodeData",
     "m_ObjectId": "34e921ac9caf4aa08aef33b98f59d23a",
     "m_Group": {
@@ -3456,7 +3481,7 @@
     "m_Title": "New Group",
     "m_Position": {
         "x": 148.800048828125,
-        "y": 1270.400146484375
+        "y": 1270.4000244140625
     }
 }
 
@@ -6646,7 +6671,7 @@
     "m_Title": "New Group",
     "m_Position": {
         "x": -2683.199951171875,
-        "y": 32.79998779296875
+        "y": 32.7999267578125
     }
 }
 
@@ -7011,6 +7036,9 @@
         },
         {
             "m_Id": "b9a7280d5a2444aa9a2406e01deb4499"
+        },
+        {
+            "m_Id": "30bb9dee194d4dc79931f4c115340b06"
         }
     ],
     "synonyms": [],
