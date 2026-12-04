@@ -4579,41 +4579,29 @@ PrefabInstance:
       propertyPath: m_Name
       value: Clouds
       objectReference: {fileID: 0}
-    - target: {fileID: 6547199222154743428, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 48004c5cf10b10d4187f88019a1c04ce, type: 2}
+    - target: {fileID: 5173867517148892002, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
       propertyPath: m_LocalScale.x
-      value: 7564.3965
+      value: 6976.189
       objectReference: {fileID: 0}
     - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
       propertyPath: m_LocalScale.y
-      value: 7564.3965
+      value: 6976.189
       objectReference: {fileID: 0}
     - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
       propertyPath: m_LocalScale.z
-      value: 7564.3965
+      value: 6976.189
       objectReference: {fileID: 0}
-    - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.2275436
+    - target: {fileID: 9164774268782610879, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
+      propertyPath: m_TranslationAtRest.x
+      value: 454
       objectReference: {fileID: 0}
-    - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0.6694953
-      objectReference: {fileID: 0}
-    - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.6694953
-      objectReference: {fileID: 0}
-    - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0.2275436
-      objectReference: {fileID: 0}
-    - target: {fileID: 6552978784993149415, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 142.457
+    - target: {fileID: 9164774268782610879, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
+      propertyPath: m_TranslationOffset.y
+      value: -552
       objectReference: {fileID: 0}
     - target: {fileID: 9164774268782610879, guid: b2b518a512060e0468a5359dab028dd7, type: 3}
       propertyPath: m_Sources.Array.data[0].sourceTransform
