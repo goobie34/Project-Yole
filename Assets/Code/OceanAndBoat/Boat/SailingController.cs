@@ -155,7 +155,7 @@ public class SailingController : MonoBehaviour
         if (!WindServiceLocator.Instance.TryGet(out var windService)) { return; }
         
         
-        windService.EvaluateWind(transform.position, Time.time, out windDirectionWorld, out windMagnitude);
+        windService.EvaluateWind(transform.position, out windDirectionWorld, out windMagnitude);
 
         //Debug.DrawRay(sailTipPos.position, windDirectionWorld * windMagnitude, Color.red);
 

@@ -117,23 +117,23 @@ MonoBehaviour:
     SplineCurvature: 0.215
   RecenteringTarget: 2
   HorizontalAxis:
-    Value: 0.000045776367
+    Value: 0
     Center: 0
     Range: {x: -180, y: 180}
     Wrap: 1
     Recentering:
       Enabled: 1
-      Wait: 3
+      Wait: 6
       Time: 5
     Restrictions: 0
   VerticalAxis:
-    Value: 45
+    Value: 10
     Center: 10
     Range: {x: -10, y: 45}
     Wrap: 0
     Recentering:
       Enabled: 1
-      Wait: 3
+      Wait: 6
       Time: 5
     Restrictions: 0
   RadialAxis:

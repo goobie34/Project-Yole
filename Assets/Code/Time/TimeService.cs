@@ -61,7 +61,9 @@ public class TimeService : MonoBehaviour, ITimeService
 
     public float GetCurrentGameDayNightFraction()
     {
-        throw new NotImplementedException();
+        var time = (float)GetCurrentGameDayFraction();
+        
+        return Mathf.Sin(time * Mathf.PI * 2);
     }
 
 

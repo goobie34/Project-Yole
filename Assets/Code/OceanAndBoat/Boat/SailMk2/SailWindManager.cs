@@ -24,7 +24,7 @@ public class SailWindManager : MonoBehaviour
 
         
 
-        windService.EvaluateWind(transform.position, Time.time, out windDirection, out windMagnitude);
+        windService.EvaluateWind(transform.position, out windDirection, out windMagnitude);
 
 
         windVector_world = windDirection * windMagnitude;

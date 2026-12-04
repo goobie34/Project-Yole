@@ -38,7 +38,7 @@ public class WindTrailControler : MonoBehaviour
     {
         
 
-        windService.EvaluateWind(transform.position, Time.time, out var windDirection, out var windMagnitude);
+        windService.EvaluateWind(transform.position, out var windDirection, out var windMagnitude);
 
         var windForceMag = Mathf.Max(windMagnitude - Vector3.Dot(windDirection, rb.linearVelocity), 0);
 

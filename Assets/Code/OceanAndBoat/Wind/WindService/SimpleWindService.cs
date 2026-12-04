@@ -25,7 +25,7 @@ public class SimpleWindService : MonoBehaviour, IWindService
     }
 
 
-    public void EvaluateWind(Vector3 worldPos, float time, out Vector3 windDirection, out float windMagnitude)
+    public void EvaluateWind(Vector3 worldPos, out Vector3 windDirection, out float windMagnitude)
     {
         windDirection = this.windDirection;
         windMagnitude = this.windStrength;

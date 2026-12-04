@@ -69,7 +69,7 @@ public class BoatControler : MonoBehaviour
 
         if (WindServiceLocator.Instance.TryGet(out var windService))
         {
-            windService.EvaluateWind(transform.position, Time.fixedTime, out _windDirection, out _windMagnitude);
+            windService.EvaluateWind(transform.position, out _windDirection, out _windMagnitude);
         }
 
        

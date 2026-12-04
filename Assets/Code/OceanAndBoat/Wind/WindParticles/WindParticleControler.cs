@@ -24,7 +24,7 @@ public class WindParticleControler : MonoBehaviour
         if (!WindServiceLocator.Instance.TryGet(out var windService))
             return;
 
-        windService.EvaluateWind(transform.position, Time.time, out var windDirection, out var windMagnitude);
+        windService.EvaluateWind(transform.position, out var windDirection, out var windMagnitude);
 
         var windForce = windDirection * Unity.Mathematics.math.smoothstep(0, _maxForce, windMagnitude) * _maxForce;
         

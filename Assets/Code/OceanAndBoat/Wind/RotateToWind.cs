@@ -17,7 +17,7 @@ public class RotateToWind : MonoBehaviour
         if(!WindServiceLocator.Instance.TryGet(out var windService)) { return; }
 
 
-        windService.EvaluateWind(transform.position, Time.time, out var windDirection, out var mag);
+        windService.EvaluateWind(transform.position, out var windDirection, out var mag);
         var localWind = transform.InverseTransformDirection(windDirection);
         localWind.y = 0;
         childTarget.localRotation = Quaternion.FromToRotation(Vector3.forward, localWind);
