@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2478915972898050510}
   - component: {fileID: 6292150861709904632}
   - component: {fileID: 907194180889616176}
-  - component: {fileID: 5188199434700572887}
+  - component: {fileID: 5933163199891640673}
   m_Layer: 0
   m_Name: BushLeavs
   m_TagString: Untagged
@@ -91,7 +91,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &5188199434700572887
+--- !u!114 &5933163199891640673
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -100,13 +100,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 7703048017819693703}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f02730acf3ac9044ca2733452be9a983, type: 3}
+  m_Script: {fileID: 11500000, guid: 431e3483664a6c54c9660953ce444df3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShellTexture
+  m_EditorClassIdentifier: Assembly-CSharp::InstancedShellTexture
   targetObject: {fileID: 0}
   shellMesh: {fileID: 0}
   material: {fileID: 0}
-  shell_count: 6
+  shell_count: 8
 --- !u!1 &9032864760707103907
 GameObject:
   m_ObjectHideFlags: 0

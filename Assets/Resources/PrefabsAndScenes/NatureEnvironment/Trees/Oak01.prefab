@@ -66,14 +66,14 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: -8036461779505629870, guid: 081e350240094be49bea9e88042abadc, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1131976870868335258}
+      addedObject: {fileID: 2480983427667300834}
   m_SourcePrefab: {fileID: 100100000, guid: 081e350240094be49bea9e88042abadc, type: 3}
 --- !u!1 &2327822748393297158 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: -8036461779505629870, guid: 081e350240094be49bea9e88042abadc, type: 3}
   m_PrefabInstance: {fileID: 3474200437297406036}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1131976870868335258
+--- !u!114 &2480983427667300834
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -82,9 +82,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2327822748393297158}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f02730acf3ac9044ca2733452be9a983, type: 3}
+  m_Script: {fileID: 11500000, guid: 431e3483664a6c54c9660953ce444df3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ShellTexture
+  m_EditorClassIdentifier: Assembly-CSharp::InstancedShellTexture
   targetObject: {fileID: 0}
   shellMesh: {fileID: 0}
   material: {fileID: 0}

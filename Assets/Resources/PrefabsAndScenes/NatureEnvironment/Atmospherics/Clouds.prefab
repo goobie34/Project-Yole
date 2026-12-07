@@ -106,7 +106,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 826824971965313846}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0.91998416, y: -0, z: -0.000000014901161, w: -0.39195555}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -114,7 +114,7 @@ Transform:
   - {fileID: 8666658767975791782}
   - {fileID: 156850914687100119}
   m_Father: {fileID: 7352766677658951666}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -493.847, y: 0, z: 0}
 --- !u!1 &1663260843404011654
 GameObject:
   m_ObjectHideFlags: 0
@@ -288,7 +288,6 @@ GameObject:
   - component: {fileID: 7010901858348519647}
   - component: {fileID: 3806276821471571887}
   - component: {fileID: 8663314206364178990}
-  - component: {fileID: 8608905590828286866}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -368,28 +367,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &8608905590828286866
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2129527936480060069}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &2267568080966031832
 GameObject:
   m_ObjectHideFlags: 0
@@ -401,7 +378,6 @@ GameObject:
   - component: {fileID: 509478075614844157}
   - component: {fileID: 1932378887883610759}
   - component: {fileID: 2917650878904812874}
-  - component: {fileID: 322786040617608795}
   m_Layer: 0
   m_Name: Quad
   m_TagString: Untagged
@@ -481,28 +457,6 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!64 &322786040617608795
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2267568080966031832}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &2716581173423000328
 GameObject:
   m_ObjectHideFlags: 0
@@ -848,7 +802,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ff32359f86118f24caf4389295231827, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SimpleDayNightCylce
-  cycleDuration: -200
+  cycleDuration: -1000
   sunTransform: {fileID: 6730331383012359082}
   DayNightFrac: 0
   testAngle: 0
@@ -1126,14 +1080,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8770770219982998300}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.7071068, w: 0.7071068}
+  m_LocalRotation: {x: 0, y: 0, z: 0.6883546, w: 0.72537434}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6730331383012359082}
   m_Father: {fileID: 5467050259235333549}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 90}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 87}
 --- !u!1 &9137532301784074650
 GameObject:
   m_ObjectHideFlags: 0

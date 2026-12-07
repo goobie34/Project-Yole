@@ -43,6 +43,14 @@ public class SailRopeControler : MonoBehaviour
             sailControler = GetComponent<SailingForceControler>();
     }
 
+    public float GetSailFrac()
+    {
+        if (sailControler == null)
+            return 0;
+
+        return (sailControler.mainsailRopeLength - minRopeLength) / (maxRopeLength - minRopeLength);
+    }
+
     private void OnExtendSail(InputValue input)
     {
         targetInputValue = input.Get<float>();
