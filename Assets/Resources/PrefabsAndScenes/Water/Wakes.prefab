@@ -24,13 +24,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2043011401689252167}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 745507481993024756}
-  m_Father: {fileID: 1186354094095423252}
+  m_Father: {fileID: 234022673187353269}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2488037611713363176
 GameObject:
@@ -178,7 +178,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1186354094095423252}
-  - component: {fileID: 7371805947239996127}
+  - component: {fileID: 3024376222520836144}
   m_Layer: 0
   m_Name: Wakes
   m_TagString: Untagged
@@ -199,11 +199,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 8628579374971793395}
-  - {fileID: 4785983418891537047}
+  - {fileID: 234022673187353269}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7371805947239996127
+--- !u!114 &3024376222520836144
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -212,17 +211,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2576670043525413870}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b04bbbd55ed94e04db6754a3e6e9581d, type: 3}
+  m_Script: {fileID: 11500000, guid: 10287e58f21e7da47b7425bb969a2d29, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::WakesControler
-  wakesMat: {fileID: 2100000, guid: a3c58f380fbd0ed4485ee70f40fd3408, type: 2}
-  WakesRT: {fileID: 8600000, guid: 2c78194c4659d444189ee4f992fd5e66, type: 2}
-  wakesCamera: {fileID: 8737192981211743813}
-  wakesMeshTransform: {fileID: 8628579374971793395}
-  cameraTransform: {fileID: 4785983418891537047}
-  targetObject: {fileID: 0}
-  steppScale: 10
-  scale: 2
+  m_EditorClassIdentifier: Assembly-CSharp::UnhideTimer
+  child: {fileID: 7065616117754745786}
+  timer: 0.45
 --- !u!1 &3511846776957680893
 GameObject:
   m_ObjectHideFlags: 0
@@ -253,8 +246,62 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6275669264712634836}
+  m_Father: {fileID: 234022673187353269}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &7065616117754745786
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 234022673187353269}
+  - component: {fileID: 8756034990133689456}
+  m_Layer: 0
+  m_Name: Wakes
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &234022673187353269
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7065616117754745786}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8628579374971793395}
+  - {fileID: 4785983418891537047}
   m_Father: {fileID: 1186354094095423252}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8756034990133689456
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7065616117754745786}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b04bbbd55ed94e04db6754a3e6e9581d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WakesControler
+  wakesMat: {fileID: 2100000, guid: a3c58f380fbd0ed4485ee70f40fd3408, type: 2}
+  WakesRT: {fileID: 8600000, guid: 2c78194c4659d444189ee4f992fd5e66, type: 2}
+  wakesCamera: {fileID: 8737192981211743813}
+  wakesMeshTransform: {fileID: 8628579374971793395}
+  cameraTransform: {fileID: 4785983418891537047}
+  targetObject: {fileID: 0}
+  steppScale: 10
+  scale: 2
 --- !u!1 &7326348385967013142
 GameObject:
   m_ObjectHideFlags: 0
