@@ -7,6 +7,8 @@ public class PlayerManagerServiceLocator : ServiceLocator<IPlayerManagerService>
 
 public interface IPlayerManagerService
 {
+    GameObject GetIslandPlayerPrefab { get; }
+    GameObject GetBoatPlayerPrefab { get; }
     GameObject GetIslandPlayer { get; }
     GameObject GetBoatPlayer { get; }
 

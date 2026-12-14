@@ -9,8 +9,7 @@ public class SimpleIslandItemSpawner : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        createdData = ScriptableObject.CreateInstance<BaseItemData>();
-        createdData.type = type;
+        createdData = type.GenerateItem();
 
         SpawnItem();
     }

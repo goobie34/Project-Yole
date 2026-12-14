@@ -20,8 +20,7 @@ public class StackInventoryService : MonoBehaviour, IInventoryService
         {
             if (itemCount == items.Length) break;
             if (type == null) continue;
-            BaseItemData data = ScriptableObject.CreateInstance<BaseItemData>();
-            data.type = type;
+            BaseItemData data = type.GenerateItem();
             TryAddItem(data);
         }
     }

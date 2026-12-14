@@ -49,11 +49,13 @@ public class PlaceholderDockPlayerTrigger : MonoBehaviour
 
         if (dockingManager == null) 
         {
-            visuals.SetActive(false);
+            //visuals.SetActive(false);
             return;
         }
 
-        visuals.SetActive(dockingManager.HoldsBoat);
+        //visuals.SetActive(dockingManager.HoldsBoat);
+
+        islandPlayerTrigger.overrideEnabled = dockingManager.HoldsBoat;
     }
 
     void OnEventPlayerEnter(GameObject go)

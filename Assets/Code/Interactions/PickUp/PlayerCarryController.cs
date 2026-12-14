@@ -65,7 +65,7 @@ public class PlayerCarryController : MonoBehaviour
     //public PickupObject CarriedObject => carriedObject;
     public Transform CarriedObject => carriedObject;
 
-    private bool CanStartPickup()
+    public bool CanStartPickup()
     {
         if (carryAnimation == null) carryAnimation = GetComponent<CarryAnimationController>();
         return isActiveAndEnabled && carryPoint != null && !IsCarrying && !IsDropping && (carryAnimation == null || !carryAnimation.IsAnimating);

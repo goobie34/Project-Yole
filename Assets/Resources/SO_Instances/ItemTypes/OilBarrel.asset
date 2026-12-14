@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: OilBarrel
   m_EditorClassIdentifier: Assembly-CSharp::BaseItemType
   ItemName: Oil Barrel
+  StartingItemData:
+  - name: score
+    value: 1
   Visuals: {fileID: 1914808387185197212, guid: ddea0dc3b9d92bf4d98138800fd19fcc, type: 3}
   overrideIslandObject: {fileID: 0}
   overrideCaravanObject: {fileID: 0}

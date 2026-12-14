@@ -16,8 +16,8 @@ public class InventoryService : MonoBehaviour, IInventoryService
 
         for(int i = 0; i < Mathf.Min(testStartingArray.Length, items.Length); i++)
         {
-            var newItem = ScriptableObject.CreateInstance<BaseItemData>();
-            newItem.type = testStartingArray[i];
+            var newItem = testStartingArray[i].GenerateItem();
+            
 
             TryAddItem(newItem);
         }
