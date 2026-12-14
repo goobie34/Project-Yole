@@ -3,6 +3,7 @@ using FMODUnity;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(BuoyancyController))]
 [RequireComponent(typeof(SailingForceControler))]
@@ -17,6 +18,7 @@ public class BoatSoundController : MonoBehaviour
 
     [SerializeField] EventReference splashEvent;
     [SerializeField] EventReference crashEvent;
+    [SerializeField] EventReference rudderEvent;
 
     PARAMETER_ID velocityParameterID;
     PARAMETER_ID submersionParameterID;
@@ -36,6 +38,9 @@ public class BoatSoundController : MonoBehaviour
     [SerializeField] float minSubmersion, maxSubmersion;
     [SerializeField] float maxSubmersionSpeed;
     [Range(1, 5)] public float ropeExtensionSpeedScale;
+    [Range(0, 1)] public float rudderThresholdHigh = 0.75f;
+    [Range(0, 1)] public float rudderThresholdLow = 0.25f;
+    [Range(0, 0.5f)] public float rudderLowestInputDelta = 0.03f;
 
     [Header("FMOD Parameter Values (read only)")]
     public float fmodVelocity;
@@ -56,7 +61,10 @@ public class BoatSoundController : MonoBehaviour
     bool wasStunned = false;
     bool wasSubmerged = true;
     float ropeLengthOld = 0.0f;
-    float rudderInputOld = 0.0f;
+    float rudderInputXOld = 0.0f;
+    float rudderInputDeltaOld = 0.0f;
+
+    
 
     private void Awake()
     {
@@ -91,8 +99,8 @@ public class BoatSoundController : MonoBehaviour
         boatTravelInstance.setParameterByID(ropeExtensionSpeedParameterID, CalculateRopeExtensionSpeed());
 
         if (IsNewlyStunned()) AudioManager.PlayOneShotWithParameters(crashEvent, this.gameObject.transform.position, (velocityParameterID, CalculateVelocity()));
-        if (IsNewlySubmerged()) AudioManager.PlayOneShotWithParameters(splashEvent, this.gameObject.transform.position, (submersionParameterID, CalculateSubmersionSpeed()));
-        if (IsRudderAdjusting()) AudioManager.PlayOneShotWithParameters(splashEvent, this.gameObject.transform.position);
+        if (IsNewlySubmerged()) AudioManager.PlayOneShotWithParameters(splashEvent, this.gameObject.transform.position, (submersionSpeedParameterID, CalculateSubmersionSpeed()));
+        if (IsRudderAdjusting()) AudioManager.PlayOneShotWithParameters(rudderEvent, this.gameObject.transform.position);
     }
 
     private float CalculateVelocity()
@@ -151,9 +159,9 @@ public class BoatSoundController : MonoBehaviour
 
         //some of these floats can be used to make rudder sound more interactive
         float rudderAngleY = boatController.rudder.rotation.y;
-        float inputXMag = Mathf.Abs(boatController.currentInput.x);
+        float inputX = boatController.currentInput.x;
         float maxRudderAngle = boatController._maxRudderAngle;
-        float deadZone = 0.1f;
+        
 
         //if (inputXMag < deadZone && rudderInputOld > deadZone)
         //{
@@ -163,16 +171,27 @@ public class BoatSoundController : MonoBehaviour
         //}
 
         //simplest trigger, activates only when rudder adjusts by input from the initial position
-        if (inputXMag > deadZone && rudderInputOld < deadZone)
-        {
-            //rudder active adjustment
-            return true;
-        }
+        //if (Mathf.Abs(inputX) > deadZone && Mathf.Abs(rudderInputXOld) < deadZone)
+        //{
+        //    //rudder active adjustment
+        //    rudderInputXOld = inputX;
 
-        rudderInputOld = inputXMag;
+        //    return true;
+        //}
+
+        float delta = inputX - rudderInputXOld;
 
 
-        return false;
+        //bool result = (delta > 0 && rudderInputDeltaOld <= 0) || (delta < 0 && rudderInputDeltaOld >= 0);
+        bool result =   (Mathf.Abs(inputX) > rudderThresholdLow && Mathf.Abs(rudderInputXOld) < rudderThresholdLow) ||
+                        (Mathf.Abs(inputX) < rudderThresholdHigh && Mathf.Abs(rudderInputXOld) > rudderThresholdHigh);
+        
+        rudderInputDeltaOld = delta;
+        rudderInputXOld = inputX;
+
+        if (Mathf.Abs(delta) < rudderLowestInputDelta) return false;
+
+        return result;
     }
 
     public bool IsNewlyStunned()

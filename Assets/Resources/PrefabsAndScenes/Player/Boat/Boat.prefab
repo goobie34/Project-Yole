@@ -438,16 +438,23 @@ MonoBehaviour:
     Path: event:/SFX/sfx_boat_travel_splash
   crashEvent:
     Guid:
-      Data1: 40365026
-      Data2: 1110467330
-      Data3: 1934800813
-      Data4: 1059771772
-    Path: event:/Debug/debug_left_right
+      Data1: -29789729
+      Data2: 1199220440
+      Data3: -1042484861
+      Data4: 523129174
+    Path: event:/SFX/sfx_boat_travel_crash
+  rudderEvent:
+    Guid:
+      Data1: 993657310
+      Data2: 1281107317
+      Data3: 1585777027
+      Data4: -1320860514
+    Path: event:/SFX/sfx_boat_travel_rudder
   velocityParameterString: velocity
   submersionParameterString: submersion
   submersionSpeedParameterString: submersion_speed
   sailTensionParameterString: sail_tension
-  ropeExtensionSpeedParameterString: sail_extension_speed
+  ropeExtensionSpeedParameterString: rope_extension_speed
   maxVelocity: 22
   minSubmersion: 0
   maxSubmersion: 1
