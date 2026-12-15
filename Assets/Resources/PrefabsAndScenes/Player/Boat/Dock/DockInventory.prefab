@@ -12,8 +12,8 @@ GameObject:
   - component: {fileID: 7164074691441023687}
   - component: {fileID: 5197021963053939112}
   - component: {fileID: 1287648699193601680}
-  - component: {fileID: 4734487732508763405}
   - component: {fileID: 9156126315569220519}
+  - component: {fileID: 272994568674877260}
   m_Layer: 0
   m_Name: DockInventory
   m_TagString: Untagged
@@ -91,21 +91,6 @@ MonoBehaviour:
   OnDeselect:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &4734487732508763405
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4559780344288285762}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f6fa30948f1e62c4cbd31a6a7de2e14e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DockStackController
-  returnRange: 2.5
-  returnAngle: 75
-  carryController: {fileID: 0}
 --- !u!65 &9156126315569220519
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -127,6 +112,20 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &272994568674877260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4559780344288285762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0dcccbfc7d46b4f42af2c24017619338, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DockStackController_Rework
+  inventory: {fileID: 0}
+  interactable: {fileID: 0}
 --- !u!1 &6036544744018637288
 GameObject:
   m_ObjectHideFlags: 0

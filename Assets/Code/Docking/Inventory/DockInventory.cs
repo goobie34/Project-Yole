@@ -116,12 +116,19 @@ public class DockInventory : MonoBehaviour
     }
 
 
+    public Transform GetTopTransform()
+    {
+        if(inventory == null || inventory.Count == 0) return transform;
+
+        return inventory.Last().transform;
+    }
+
     public Vector3 GetTopPosition()
     {
         if(inventory == null || inventory.Count == 0)
             return transform.position;
 
-        return inventory.Last().transform.position + Vector3.up * heightDiff;
+        return GetTopTransform().transform.position + Vector3.up * heightDiff;
     }
 
 
@@ -158,6 +165,8 @@ public class DockInventory : MonoBehaviour
         createdStackObject.transform.position = position;
         createdStackObject.transform.rotation = rotation;
 
+        this.inventory.Add(createdStackObject);
+
         return true;
     }
 
@@ -179,7 +188,11 @@ public class DockInventory : MonoBehaviour
 
         out_position = last.transform.position;
 
+        this.inventory.RemoveAt(this.inventory.Count - 1);
+
         Destroy(last);
+
+        
 
         return true;
 
