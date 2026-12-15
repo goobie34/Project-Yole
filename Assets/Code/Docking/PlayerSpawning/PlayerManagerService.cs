@@ -4,13 +4,18 @@ using UnityEngine.Events;
 
 public class PlayerManagerService : MonoBehaviour, IPlayerManagerService
 {
-    
+
+    public GameObject IslandPlayerPrefab;
+    public GameObject BoatPlayerPrefab;
 
     private GameObject m_islandPlayer;
     private GameObject m_boatPlayer;
 
     public GameObject GetIslandPlayer => m_islandPlayer;
     public GameObject GetBoatPlayer => m_boatPlayer;
+
+    public GameObject GetIslandPlayerPrefab => IslandPlayerPrefab;
+    public GameObject GetBoatPlayerPrefab => BoatPlayerPrefab;
 
     private IEnumerator Start()
     {

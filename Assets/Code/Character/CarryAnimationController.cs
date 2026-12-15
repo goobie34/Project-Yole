@@ -81,6 +81,9 @@ public class CarryAnimationController : MonoBehaviour
 
         while (elapsed < duration)
         {
+            if (target == null)
+                break;
+
             elapsed += Time.deltaTime;
 
             float t = Mathf.Clamp01(elapsed / duration);

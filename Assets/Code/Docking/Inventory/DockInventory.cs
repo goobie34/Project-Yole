@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 public class DockInventory : MonoBehaviour
@@ -39,6 +40,8 @@ public class DockInventory : MonoBehaviour
 
     private void LoadInventory()
     {
+        Clear();
+
         if (InventoryServiceLocator.Instance == null)
             return;
 
@@ -55,13 +58,7 @@ public class DockInventory : MonoBehaviour
 
     private void LoadItem(BaseItemData item)
     {
-        if(ItemFactoryServiceLocator.Instance == null)
-            return;
-
-        if (!ItemFactoryServiceLocator.Instance.TryGet(out var service))
-            return;
-
-        var newItemGO = service.InstantiateGenericItem(templateGameObject, item, transform).gameObject;
+        var newItemGO = CreateNewObject(item);
 
         Transform targetTransform = transform;
 
@@ -81,7 +78,19 @@ public class DockInventory : MonoBehaviour
 
     }
 
-    
+
+    private GameObject CreateNewObject(BaseItemData item)
+    {
+        if (ItemFactoryServiceLocator.Instance == null)
+            return null;
+
+        if (!ItemFactoryServiceLocator.Instance.TryGet(out var service))
+            return null;
+
+        return service.InstantiateGenericItem(templateGameObject, item, transform).gameObject;
+    }
+
+
 
     private void Clear()
     {
@@ -91,5 +100,101 @@ public class DockInventory : MonoBehaviour
         }
 
         inventory.Clear();
+    }
+
+    private bool TryGetInventory(out IInventoryService inventory)
+    {
+        inventory = null;
+
+        if (InventoryServiceLocator.Instance == null)
+            return false;
+
+        if (!InventoryServiceLocator.Instance.TryGet(out inventory))
+            return false;
+
+        return true;
+    }
+
+
+    public Transform GetTopTransform()
+    {
+        if(inventory == null || inventory.Count == 0) return transform;
+
+        return inventory.Last().transform;
+    }
+
+    public Vector3 GetTopPosition()
+    {
+        if(inventory == null || inventory.Count == 0)
+            return transform.position;
+
+        return GetTopTransform().transform.position + Vector3.up * heightDiff;
+    }
+
+
+    public bool CanAddItemToInventory()
+    {
+        if (!TryGetInventory(out var inventory))
+            return false;
+
+        return inventory.Count() < inventory.MaxCapacity();
+    }
+
+    public bool CanRemoveItemFromInventory()
+    {
+        if (!TryGetInventory(out var inventory))
+            return false;
+
+        return inventory.Count() > 0;
+    }
+
+    public bool PushItemToInventory(BaseItemData item, Vector3 position, Quaternion rotation, out GameObject createdStackObject)
+    {
+        createdStackObject = null;
+
+        if (!TryGetInventory(out var inventory))
+            return false;
+
+        var success = inventory.TryAddItem(item);
+
+        if (!success)
+            return false;
+
+        createdStackObject = CreateNewObject(item);
+
+        createdStackObject.transform.position = position;
+        createdStackObject.transform.rotation = rotation;
+
+        this.inventory.Add(createdStackObject);
+
+        return true;
+    }
+
+    public bool PopItemFromInventory(out BaseItemData item, out Vector3 out_position)
+    {
+        item = null;
+
+        out_position = Vector3.zero;
+
+        if (!TryGetInventory(out var inventory))
+            return false;
+
+        var success = inventory.TryRemoveItem(out item);
+
+        if(!success)
+            return false;
+
+        var last = this.inventory.Last();
+
+        out_position = last.transform.position;
+
+        this.inventory.RemoveAt(this.inventory.Count - 1);
+
+        Destroy(last);
+
+        
+
+        return true;
+
     }
 }

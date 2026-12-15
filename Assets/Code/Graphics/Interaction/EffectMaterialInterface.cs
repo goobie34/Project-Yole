@@ -14,7 +14,7 @@ public class EffectMaterialInterface : MonoBehaviour
 
     private void Start()
     {
-        rendererChildren = GetComponentsInChildren<MeshRenderer>();
+        RecountChildren();
 
     }
 
@@ -23,7 +23,7 @@ public class EffectMaterialInterface : MonoBehaviour
         if (rendererChildren != null)
             return;
 
-        rendererChildren = GetComponentsInChildren<MeshRenderer>();
+        RecountChildren();
     }
 
     private void OnDisable()
@@ -41,11 +41,19 @@ public class EffectMaterialInterface : MonoBehaviour
         rendererChildren = null;
     }
 
+    public void RecountChildren()
+    {
+        rendererChildren = GetComponentsInChildren<MeshRenderer>();
+    }
+
     // Update is called once per frame
     void Update()
     {
         foreach (var child in rendererChildren)
         {
+            if(child == null)
+                continue;
+
             SetFlashColor(child, FlashColor);
 
             SetOutlineColor(child, OutlineColor);
