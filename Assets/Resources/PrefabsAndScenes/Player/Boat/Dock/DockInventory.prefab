@@ -1,5 +1,58 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2955370426396391321
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3255236742910167050}
+  - component: {fileID: 5790591085529318907}
+  m_Layer: 12
+  m_Name: Colider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3255236742910167050
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955370426396391321}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.8839, y: 0.112144805, z: 1.8839}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 8821099968686503665}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!65 &5790591085529318907
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2955370426396391321}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1, y: 1, z: 1}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &4559780344288285762
 GameObject:
   m_ObjectHideFlags: 0
@@ -14,6 +67,8 @@ GameObject:
   - component: {fileID: 1287648699193601680}
   - component: {fileID: 9156126315569220519}
   - component: {fileID: 272994568674877260}
+  - component: {fileID: 1373630259209993224}
+  - component: {fileID: 338326404296772354}
   m_Layer: 0
   m_Name: DockInventory
   m_TagString: Untagged
@@ -35,6 +90,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1658189157820024337}
+  - {fileID: 3255236742910167050}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7164074691441023687
@@ -126,6 +182,40 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DockStackController_Rework
   inventory: {fileID: 0}
   interactable: {fileID: 0}
+--- !u!114 &1373630259209993224
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4559780344288285762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 549938757a8f610478c2cade51cb0176, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EffectMaterialInterface
+  OutlineColor: {r: 10.753007, g: 6.120811, b: 0, a: 0}
+  FlashColor: {r: 1, g: 1, b: 1, a: 0}
+--- !u!114 &338326404296772354
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4559780344288285762}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 194ef68ac4fcc9b4d82e8308004a2ec2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DockStackVisualizer
+  interactable: {fileID: 0}
+  materialInterface: {fileID: 0}
+  inventory: {fileID: 0}
+  SelectTakeOutlineC: {r: 1, g: 1, b: 1, a: 1}
+  SelectAddOutlineC: {r: 0.8867924, g: 0.6442993, b: 0, a: 1}
+  current: 0
+  isInteracting: 0
+  addOrGrab: 0
 --- !u!1 &6036544744018637288
 GameObject:
   m_ObjectHideFlags: 0
@@ -154,7 +244,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 1.1380005, z: 0}
-  m_LocalScale: {x: 2.4242, y: 2, z: 2.4242}
+  m_LocalScale: {x: 2, y: 2, z: 2}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 8821099968686503665}

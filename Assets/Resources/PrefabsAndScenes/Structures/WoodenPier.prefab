@@ -299,7 +299,7 @@ Animator:
   m_GameObject: {fileID: 1566930902681328949}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: 8b000edb05f7ed7499bb743186990629, type: 2}
+  m_Controller: {fileID: 9100000, guid: f1a7f2bdbb14de740b2b6341207e595a, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -744,11 +744,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1658189157820024337, guid: 99e827fc09ec4ec448704f440b385110, type: 3}
       propertyPath: m_LocalScale.x
-      value: 2
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1658189157820024337, guid: 99e827fc09ec4ec448704f440b385110, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1658189157820024337, guid: 99e827fc09ec4ec448704f440b385110, type: 3}
       propertyPath: m_LocalScale.z
-      value: 2
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 1658189157820024337, guid: 99e827fc09ec4ec448704f440b385110, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.64
       objectReference: {fileID: 0}
     - target: {fileID: 4559780344288285762, guid: 99e827fc09ec4ec448704f440b385110, type: 3}
       propertyPath: m_Name
