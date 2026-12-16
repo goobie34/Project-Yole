@@ -14,6 +14,8 @@ public class ObjectSelector : MonoBehaviour
     [SerializeField] private float returnDelay = 1f;
     private float lastLookTime = 0f;
 
+    [SerializeField] private LayerMask objectLayer;
+
     public float RotationAmount() 
     {
         if (playerInteractor == null) return pointerTransform.eulerAngles.y;
@@ -167,6 +169,13 @@ public class ObjectSelector : MonoBehaviour
 
             if (direction.sqrMagnitude < 0.001f) continue;
 
+            Vector3 origin = transform.position + Vector3.up * 0.2f;
+
+            if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, 1.5f, objectLayer, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.GetComponentInParent<Rigidbody>() == c.GetComponentInParent<Rigidbody>())
+                    continue;
+            }
 
             float distance = direction.magnitude;
 
