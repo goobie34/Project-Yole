@@ -14,7 +14,10 @@ public class RotateToWind : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(!WindServiceLocator.Instance.TryGet(out var windService)) { return; }
+        if (WindServiceLocator.Instance == null) { return; }
+
+
+        if (!WindServiceLocator.Instance.TryGet(out var windService)) { return; }
 
 
         windService.EvaluateWind(transform.position, out var windDirection, out var mag);

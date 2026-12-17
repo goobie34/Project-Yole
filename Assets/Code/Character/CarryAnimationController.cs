@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class CarryAnimationController : MonoBehaviour
 {
@@ -29,6 +30,11 @@ public class CarryAnimationController : MonoBehaviour
     public bool IsAnimating => currentAnimation != null;
     public bool CanPlayPickup => isActiveAndEnabled && animator != null && animatedCarryPoint != null && carryPoint != null;
     public bool CanPlayDrop => isActiveAndEnabled && animator != null && animatedCarryPoint != null;
+
+    public UnityEvent<CarryStateChangeArgs> Event_PickupAnimationStateChange = new();
+
+
+    
 
     public void PlayPickup(Transform target)
     {
@@ -70,6 +76,8 @@ public class CarryAnimationController : MonoBehaviour
 
     private IEnumerator AnimatePickup(Transform target)
     {
+        NotifyAnimationStateChange(CarryStateChange.PickupStart, target);
+
         Vector3 startPosition = target.position;
         Quaternion startRotation = target.rotation;
 
@@ -102,11 +110,19 @@ public class CarryAnimationController : MonoBehaviour
 
             yield return null;
         }
+
+        NotifyAnimationStateChange(CarryStateChange.PickupFinished, target);
+
+
         Finish();
     }
 
     private IEnumerator AnimateDrop(Transform target, Vector3 destination, Action OnComplete)
     {
+
+        NotifyAnimationStateChange(CarryStateChange.DropStart, target);
+
+
         target.SetParent(null, true);
 
         Vector3 startPosition = target.position;
@@ -133,6 +149,37 @@ public class CarryAnimationController : MonoBehaviour
 
             yield return null;
         }
+
+        NotifyAnimationStateChange(CarryStateChange.DropFinished, target);
+
         Finish();
+
+
+    }
+
+
+
+
+    private void NotifyAnimationStateChange(CarryStateChange state, Transform target)
+    {
+        CarryStateChangeArgs args = new CarryStateChangeArgs() {State = state, CarriedObject = target};
+
+        Event_PickupAnimationStateChange?.Invoke(args);
+
+    }
+
+    public struct CarryStateChangeArgs
+    {
+        public CarryStateChange State;
+
+        public Transform CarriedObject;
+    }
+
+    public enum CarryStateChange
+    {
+        PickupStart,
+        PickupFinished,
+        DropStart,
+        DropFinished,
     }
 }
