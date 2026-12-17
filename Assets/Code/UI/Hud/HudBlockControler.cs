@@ -5,9 +5,12 @@ using UnityEngine.UIElements;
 public class HudBlockControler : MonoBehaviour
 {
     public int waitingCloseingChildren;
-    public bool isOpen = true;
 
-    public bool _isSetOpen = true;
+    public bool startOpen = true;
+
+    public bool isOpen = false;
+
+    public bool _isSetOpen = false;
     private bool _parentOpen = true;
 
     public bool _opening;
@@ -33,6 +36,14 @@ public class HudBlockControler : MonoBehaviour
     public bool testBtn = false;
 
     private HudBlockControler parent;
+
+    private void Start()
+    {
+        isOpen = false;
+        _isSetOpen = false;
+        if (startOpen)
+            OpenHudBlock();
+    }
 
     private void OnEnable()
     {
@@ -60,10 +71,19 @@ public class HudBlockControler : MonoBehaviour
         }
         this.parent = first_parent;
 
+        if(parent == null)
+        {
+            _parentOpen = true;
+            return;
+
+        }
+
         if (toggle)
             first_parent?.Event_ToggleOpen?.AddListener(OnParentToggle);
         else
             first_parent?.Event_ToggleOpen?.RemoveListener(OnParentToggle);
+
+        _parentOpen = first_parent.isOpen;
 
     }
     public void OpenHudBlock()

@@ -24,6 +24,8 @@ public class SailingForceControler : MonoBehaviour
 
     public float maxSailMomentumPush = 4f;
 
+    public float rigidbodyWindFrac = 0.1f;
+
     [Header("Dependencies")]
     public SailWindManager windManager;
     public SailPhysics sailSimulator;
@@ -234,6 +236,8 @@ public class SailingForceControler : MonoBehaviour
         appliedSurge = Vector3.Dot(transform.forward, force);
 
         rb.AddForce(force * (deltaTime), ForceMode.Acceleration);
+
+        
     }
 
 

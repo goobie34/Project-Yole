@@ -10,9 +10,13 @@ public class SailWindManager : MonoBehaviour
     private Vector3 windVector_local;
     private float windAngleLocal;
 
+   
+
     public float GetLocalWindAngle() => windAngleLocal;
     public Vector3 GetCurrentWind() => windVector_world;
     public Vector3 GetLocalWindDirection() => windVector_world;
+
+
 
     public void FixedUpdate()
     {
@@ -32,6 +36,9 @@ public class SailWindManager : MonoBehaviour
         windVector_local = transform.InverseTransformDirection(GetCurrentWind());
 
         windAngleLocal = Vector3.SignedAngle(Vector3.forward, -windVector_local.normalized, Vector3.up);
+
+
+        
 
     }
 

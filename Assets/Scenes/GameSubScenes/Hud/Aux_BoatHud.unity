@@ -300,6 +300,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1589554578}
+  - {fileID: 1839732717}
   m_Father: {fileID: 1750956352}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -320,8 +321,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
-  _isSetOpen: 1
+  _isSetOpen: 0
   _opening: 0
   _closing: 0
   OpenTimeOffset: 0
@@ -457,7 +459,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
-  isOpen: 1
+  startOpen: 1
+  isOpen: 0
   _isSetOpen: 1
   _opening: 0
   _closing: 0
@@ -671,9 +674,9 @@ RectTransform:
   - {fileID: 823114039}
   m_Father: {fileID: 1589554578}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 1, y: 0}
-  m_AnchorMax: {x: 1, y: 0}
-  m_AnchoredPosition: {x: 712, y: -330}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 762, y: -380}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!225 &961928334
@@ -701,12 +704,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
-  isOpen: 1
+  startOpen: 1
+  isOpen: 0
   _isSetOpen: 1
   _opening: 0
   _closing: 0
   OpenTimeOffset: 0
-  CloseTimeOffset: 0
+  CloseTimeOffset: 1
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -990,8 +994,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
-  isOpen: 1
-  _isSetOpen: 1
+  startOpen: 0
+  isOpen: 0
+  _isSetOpen: 0
   _opening: 0
   _closing: 0
   OpenTimeOffset: 0
@@ -1070,7 +1075,7 @@ MonoBehaviour:
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
   m_ReferenceResolution: {x: 1920, y: 1080}
-  m_ScreenMatchMode: 0
+  m_ScreenMatchMode: 1
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
   m_FallbackScreenDPI: 96
@@ -1120,6 +1125,98 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!1 &1839732716
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1839732717}
+  - component: {fileID: 1839732720}
+  - component: {fileID: 1839732719}
+  - component: {fileID: 1839732718}
+  m_Layer: 5
+  m_Name: IslandHud
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1839732717
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839732716}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 397890759}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1839732718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839732716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c28f82046b7b25e48a0db464c8e829ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameStateHud
+  hudBlock: {fileID: 0}
+  validStates:
+  - ISLAND
+--- !u!114 &1839732719
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839732716}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a67ccced4348df41a8e4e824f85dd63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
+  waitingCloseingChildren: 0
+  startOpen: 0
+  isOpen: 0
+  _isSetOpen: 0
+  _opening: 0
+  _closing: 0
+  OpenTimeOffset: 0
+  CloseTimeOffset: 0
+  Event_ToggleOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  Event_ToggleOpen_Visuals:
+    m_PersistentCalls:
+      m_Calls: []
+  testBtn: 0
+--- !u!225 &1839732720
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1839732716}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
