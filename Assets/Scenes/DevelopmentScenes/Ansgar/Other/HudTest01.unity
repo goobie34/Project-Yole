@@ -182,7 +182,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockGroupAnimator
-  accelerationTime: 0.2
+  accelerationTime: 1
   animationAlphaValue: 0
   targetOpen: 0
 --- !u!114 &29502406
@@ -199,7 +199,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
   blockAnimator: {fileID: 0}
   group: {fileID: 0}
-  animationType: 1
+  openAnimation: 6
+  closeAnimation: 6
   OpenAnimationCurve:
     serializedVersion: 2
     m_Curve:
@@ -302,7 +303,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
   blockAnimator: {fileID: 0}
   group: {fileID: 0}
-  animationType: 1
+  openAnimation: 2
+  closeAnimation: 2
   OpenAnimationCurve:
     serializedVersion: 2
     m_Curve:
@@ -364,7 +366,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockGroupAnimator
-  accelerationTime: 0.2
+  accelerationTime: 1
   animationAlphaValue: 0
   targetOpen: 0
 --- !u!225 &34919882
@@ -429,12 +431,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
   _closing: 0
-  OpenTimeOffset: 0
-  CloseTimeOffset: 0.2
+  OpenTimeOffset: 1.7
+  CloseTimeOffset: 1
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -632,7 +635,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
   blockAnimator: {fileID: 0}
   group: {fileID: 0}
-  animationType: 1
+  openAnimation: 2
+  closeAnimation: 2
   OpenAnimationCurve:
     serializedVersion: 2
     m_Curve:
@@ -694,7 +698,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockGroupAnimator
-  accelerationTime: 0.2
+  accelerationTime: 1
   animationAlphaValue: 0
   targetOpen: 0
 --- !u!225 &193509588
@@ -759,12 +763,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
   _closing: 0
-  OpenTimeOffset: 0
-  CloseTimeOffset: 0
+  OpenTimeOffset: 1
+  CloseTimeOffset: 1
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -1027,7 +1032,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockGroupAnimator
-  accelerationTime: 0.2
+  accelerationTime: 1
   animationAlphaValue: 0
   targetOpen: 0
 --- !u!225 &655168105
@@ -1056,7 +1061,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
   blockAnimator: {fileID: 0}
   group: {fileID: 0}
-  animationType: 1
+  openAnimation: 7
+  closeAnimation: 7
   OpenAnimationCurve:
     serializedVersion: 2
     m_Curve:
@@ -1231,12 +1237,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
   _closing: 0
-  OpenTimeOffset: 0
-  CloseTimeOffset: 0
+  OpenTimeOffset: 1.2
+  CloseTimeOffset: 0.2
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -1268,7 +1275,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1118915350}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1276,7 +1283,7 @@ RectTransform:
   - {fileID: 354237092}
   - {fileID: 1084947446}
   - {fileID: 149478780}
-  m_Father: {fileID: 1256441638}
+  m_Father: {fileID: 1362511511}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
@@ -1296,6 +1303,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 0
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
@@ -1359,12 +1367,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
   _closing: 0
-  OpenTimeOffset: 0.4
-  CloseTimeOffset: 0.4
+  OpenTimeOffset: 1.2
+  CloseTimeOffset: 1.2
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -1466,7 +1475,7 @@ RectTransform:
   m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1118915351}
+  - {fileID: 1623949632}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1524,12 +1533,209 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
   waitingCloseingChildren: 0
+  startOpen: 1
   isOpen: 1
   _isSetOpen: 1
   _opening: 0
   _closing: 0
-  OpenTimeOffset: 0.2
-  CloseTimeOffset: 0.2
+  OpenTimeOffset: 1
+  CloseTimeOffset: 1
+  Event_ToggleOpen:
+    m_PersistentCalls:
+      m_Calls: []
+  Event_ToggleOpen_Visuals:
+    m_PersistentCalls:
+      m_Calls: []
+  testBtn: 0
+--- !u!1 &1362511510
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1362511511}
+  - component: {fileID: 1362511512}
+  - component: {fileID: 1362511514}
+  - component: {fileID: 1362511513}
+  m_Layer: 5
+  m_Name: Group
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1362511511
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362511510}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1821241098}
+  - {fileID: 1118915351}
+  m_Father: {fileID: 1623949632}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!225 &1362511512
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362511510}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
+--- !u!114 &1362511513
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362511510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f15e66f503885bd44b97c9bd2c94aa1b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
+  blockAnimator: {fileID: 0}
+  group: {fileID: 0}
+  openAnimation: 7
+  closeAnimation: 7
+  OpenAnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  CloseAnimationCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  blocksRaycstTime: 0.1
+--- !u!114 &1362511514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1362511510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudBlockAnimator
+  accelerationTime: 1
+  animationAlphaValue: 0
+  targetOpen: 0
+--- !u!1 &1623949631
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1623949632}
+  - component: {fileID: 1623949633}
+  m_Layer: 5
+  m_Name: 0
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1623949632
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623949631}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1362511511}
+  m_Father: {fileID: 1256441638}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1623949633
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1623949631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5a67ccced4348df41a8e4e824f85dd63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudBlockControler
+  waitingCloseingChildren: 0
+  startOpen: 1
+  isOpen: 0
+  _isSetOpen: 0
+  _opening: 0
+  _closing: 0
+  OpenTimeOffset: 0
+  CloseTimeOffset: 1
   Event_ToggleOpen:
     m_PersistentCalls:
       m_Calls: []
@@ -1686,6 +1892,81 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1702225638}
+  m_CullTransparentMesh: 1
+--- !u!1 &1821241097
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1821241098}
+  - component: {fileID: 1821241100}
+  - component: {fileID: 1821241099}
+  m_Layer: 5
+  m_Name: Panel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1821241098
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821241097}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -101}
+  m_LocalScale: {x: 7.1325607, y: 7.7787075, z: 6.1730876}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1362511511}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: -425, y: 0}
+  m_SizeDelta: {x: 200, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1821241099
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821241097}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.222, g: 0.20492308, b: 0.20492308, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  m_Type: 1
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1821241100
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1821241097}
   m_CullTransparentMesh: 1
 --- !u!1 &1944786301
 GameObject:
@@ -1892,7 +2173,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9100d21b65bf0a641924a00eef7b79ed, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBlockGroupAnimator
-  accelerationTime: 0.2
+  accelerationTime: 1
   animationAlphaValue: 0
   targetOpen: 0
 --- !u!225 &2105282581
@@ -1921,7 +2202,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HudGroupAnimator
   blockAnimator: {fileID: 0}
   group: {fileID: 0}
-  animationType: 1
+  openAnimation: 6
+  closeAnimation: 6
   OpenAnimationCurve:
     serializedVersion: 2
     m_Curve:

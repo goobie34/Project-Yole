@@ -1,5 +1,5 @@
 using UnityEngine;
-
+using System.Collections;
 public class PerimeterBoundsService : MonoBehaviour, IPerimeterBoundsService
 {
     public float radius;
@@ -86,7 +86,29 @@ public class PerimeterBoundsService : MonoBehaviour, IPerimeterBoundsService
 
     public Coroutine TransitionToRadius(float targetRadius, float duration)
     {
-        throw new System.NotImplementedException();
+        return StartCoroutine(RadiusTransition(targetRadius,duration));
+    }
+
+    private IEnumerator RadiusTransition(float targetRadius, float duration)
+    {
+        float timer = 0f;
+
+        this.targetRadius = targetRadius;
+
+        while(timer < duration)
+        {
+            timer += Time.deltaTime;
+
+            float lerp = timer / duration;
+
+            float transformedLerp = Unity.Mathematics.math.smoothstep(0, 1, lerp);
+
+            radius = Mathf.Lerp(radius, targetRadius, transformedLerp);
+
+            yield return null;
+        }
+
+        radius = targetRadius;
     }
 
     private void OnDrawGizmos()

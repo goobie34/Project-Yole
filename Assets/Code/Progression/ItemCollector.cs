@@ -157,7 +157,7 @@ public class ItemCollector : MonoBehaviour
         if (!ProgressionServiceLocator.Instance.TryGet(out var service))
             return;
 
-        service.SetPoints(value);
+        service.IncrementPoints(value);
     }
 
 }
