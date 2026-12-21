@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Music trigger using OnTriggerEnter and OnTriggerExit.
 /// </summary>
-[RequireComponent (typeof(BoxCollider))]
+[RequireComponent (typeof(Collider))]
 public class MusicTriggerScript : MonoBehaviour
 {
     [SerializeField] EventReference eventReference;
@@ -25,6 +25,8 @@ public class MusicTriggerScript : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
+        Debug.Log($"Trigger Enter: {other.gameObject.tag}");
+
         if (!other.gameObject.CompareTag(tagHandle)) return;
 
         MusicManager.Instance.ChangeMusic(eventReference);
@@ -32,6 +34,8 @@ public class MusicTriggerScript : MonoBehaviour
 
     private void OnTriggerExit(Collider other)
     {
+        Debug.Log($"Trigger Exit: {other.gameObject.tag}");
+
         if (!other.gameObject.CompareTag(tagHandle)) return;
 
         MusicManager.Instance.StopMusic(eventReference);
