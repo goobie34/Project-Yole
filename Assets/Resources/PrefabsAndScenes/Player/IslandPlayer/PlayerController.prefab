@@ -99,6 +99,7 @@ GameObject:
   - component: {fileID: 6425881316717531141}
   - component: {fileID: 3940926278850402394}
   - component: {fileID: 7468743033741149081}
+  - component: {fileID: 2670100052433122474}
   m_Layer: 0
   m_Name: PlayerController
   m_TagString: Player
@@ -423,6 +424,9 @@ MonoBehaviour:
   mouseSensitivity: 0.2
   pointerTransform: {fileID: 1939688807565622159}
   returnDelay: 0.5
+  objectLayer:
+    serializedVersion: 2
+    m_Bits: 0
   pointer: {fileID: 6065839609396073773}
   fadeSpeed: 5
   playerInteractor: {fileID: 0}
@@ -482,6 +486,28 @@ MonoBehaviour:
   minJumpDuration: 0.2
   maxJumpDuration: 0.6
   jumpHeight: 0.3
+--- !u!114 &2670100052433122474
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1877784033745720223}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89fa8a2df0656eb46a333701be5cf092, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerSoundController
+  objectInteractEvent:
+    Guid:
+      Data1: 1342138978
+      Data2: 1296041984
+      Data3: 569516166
+      Data4: -614887262
+    Path: event:/SFX/sfx_player_object_carry
+  objectInteractParameterName: PickupOrDrop
+  carryController: {fileID: 0}
+  carryAnimation: {fileID: 0}
 --- !u!1 &2983942610157453874
 GameObject:
   m_ObjectHideFlags: 0

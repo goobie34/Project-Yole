@@ -1,9 +1,7 @@
 using FMOD.Studio;
 using FMODUnity;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
+
 [RequireComponent(typeof(Rigidbody))]
 [RequireComponent(typeof(BuoyancyController))]
 [RequireComponent(typeof(SailingForceControler))]
