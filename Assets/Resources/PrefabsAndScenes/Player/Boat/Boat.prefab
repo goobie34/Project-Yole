@@ -428,28 +428,28 @@ MonoBehaviour:
       Data2: 1333041465
       Data3: -745548358
       Data4: -1191301033
-    Path: event:/SFX/sfx_boat_travel
+    Path: event:/SFX/Boat/sfx_boat_travel
   splashEvent:
     Guid:
       Data1: -1925568864
       Data2: 1208123414
       Data3: 633268356
       Data4: -466182130
-    Path: event:/SFX/sfx_boat_travel_splash
+    Path: event:/SFX/Boat/sfx_boat_travel_splash
   crashEvent:
     Guid:
       Data1: -29789729
       Data2: 1199220440
       Data3: -1042484861
       Data4: 523129174
-    Path: event:/SFX/sfx_boat_travel_crash
+    Path: event:/SFX/Boat/sfx_boat_travel_crash
   rudderEvent:
     Guid:
       Data1: 993657310
       Data2: 1281107317
       Data3: 1585777027
       Data4: -1320860514
-    Path: event:/SFX/sfx_boat_travel_rudder
+    Path: event:/SFX/Boat/sfx_boat_travel_rudder
   velocityParameterString: velocity
   submersionParameterString: submersion
   submersionSpeedParameterString: submersion_speed
@@ -460,6 +460,9 @@ MonoBehaviour:
   maxSubmersion: 1
   maxSubmersionSpeed: 8
   ropeExtensionSpeedScale: 4.3
+  rudderThresholdHigh: 0.75
+  rudderThresholdLow: 0.25
+  rudderLowestInputDelta: 0.03
   fmodVelocity: 0
   fmodSubmersion: 0
   fmodSubmersionSpeed: 0

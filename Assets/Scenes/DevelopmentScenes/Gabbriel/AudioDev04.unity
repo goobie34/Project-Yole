@@ -1667,19 +1667,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da71ec11bfb44f44ea873c4f60c7482d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatSoundController
-  eventReference:
+  boatTravelEvent:
     Guid:
-      Data1: -1658411966
-      Data2: 1333041465
-      Data3: -745548358
-      Data4: -1191301033
-    Path: event:/SFX/sfx_boat_travel
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  splashEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  crashEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  rudderEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
   velocityParameterString: velocity
   submersionParameterString: submersion
+  submersionSpeedParameterString: 
+  sailTensionParameterString: 
+  ropeExtensionSpeedParameterString: 
   maxVelocity: 22
   minSubmersion: 0
   maxSubmersion: 1
-  debugFMODParameterValues: 0
+  maxSubmersionSpeed: 0
+  ropeExtensionSpeedScale: 1
+  rudderThresholdHigh: 0.75
+  rudderThresholdLow: 0.25
+  rudderLowestInputDelta: 0.03
+  fmodVelocity: 0
+  fmodSubmersion: 0
+  fmodSubmersionSpeed: 0
+  fmodSailTension: 0
+  fmodRopeExtensionSpeed: 0
 --- !u!4 &771770777 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 5432689894213284643, guid: 9fd20d99f22ca434ea9b558084c35b9b, type: 3}

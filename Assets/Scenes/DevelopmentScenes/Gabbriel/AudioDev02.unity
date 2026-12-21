@@ -324,15 +324,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: da71ec11bfb44f44ea873c4f60c7482d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BoatSoundController
-  eventReference:
+  boatTravelEvent:
     Guid:
-      Data1: -1658411966
-      Data2: 1333041465
-      Data3: -745548358
-      Data4: -1191301033
-    Path: event:/SFX/sfx_boat_travel
-  parameterName: 
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  splashEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  crashEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  rudderEvent:
+    Guid:
+      Data1: 0
+      Data2: 0
+      Data3: 0
+      Data4: 0
+    Path: 
+  velocityParameterString: 
+  submersionParameterString: 
+  submersionSpeedParameterString: 
+  sailTensionParameterString: 
+  ropeExtensionSpeedParameterString: 
   maxVelocity: 10
+  minSubmersion: 0
+  maxSubmersion: 0
+  maxSubmersionSpeed: 0
+  ropeExtensionSpeedScale: 1
+  rudderThresholdHigh: 0.75
+  rudderThresholdLow: 0.25
+  rudderLowestInputDelta: 0.03
+  fmodVelocity: 0
+  fmodSubmersion: 0
+  fmodSubmersionSpeed: 0
+  fmodSailTension: 0
+  fmodRopeExtensionSpeed: 0
 --- !u!1 &1280096801
 GameObject:
   m_ObjectHideFlags: 0
@@ -841,31 +878,31 @@ PrefabInstance:
       objectReference: {fileID: 1545227805}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 31.577509
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 23.019192
+      value: 45.992767
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 38.48255
+      value: -70.416306
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.33015928
+      value: 0.9682015
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.06684621
+      value: 0.25017157
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.92283064
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.18684234
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3624162477477391878, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
