@@ -1,8 +1,9 @@
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
-public class MenuActions : MonoBehaviour
+public class MainMenu : MonoBehaviour
 {
 #if UNITY_EDITOR
     [SerializeField] private SceneAsset gameScene;
@@ -15,11 +16,19 @@ public class MenuActions : MonoBehaviour
     }
 #endif
 
-    [SerializeField, HideInInspector]
-    private string gameScenePath;
+    [SerializeField, HideInInspector] private string gameScenePath;
 
     public void StartGame()
     {
         SceneManager.LoadScene(gameScenePath);
+    }
+
+    public void ExitGame()
+    {
+    #if UNITY_EDITOR
+            UnityEditor.EditorApplication.isPlaying = false;
+    #else
+        Application.Quit();
+    #endif
     }
 }
