@@ -7,6 +7,8 @@ public class MainMenu : MonoBehaviour
 {
 #if UNITY_EDITOR
     [SerializeField] private SceneAsset gameScene;
+    [Header("First Selected Buttons")] // To make sure gamepad works between menus
+    [SerializeField] private GameObject mainMenuFirstButton;
 
     private void OnValidate()
     {
@@ -17,6 +19,12 @@ public class MainMenu : MonoBehaviour
 #endif
 
     [SerializeField, HideInInspector] private string gameScenePath;
+
+    private void Awake()
+    {
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(mainMenuFirstButton);
+    }
 
     public void StartGame()
     {

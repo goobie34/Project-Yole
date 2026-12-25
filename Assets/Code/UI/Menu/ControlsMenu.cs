@@ -6,7 +6,7 @@ using UnityEngine.InputSystem.Utilities;
 public class ControlsMenu : MonoBehaviour
 {
     [Header("Menus")]
-    [SerializeField] private GameObject mainMenu;
+    [SerializeField] private GameObject mainMenu; // This is also pause menu on pause screen
     [SerializeField] private GameObject controlsMenu;
     [Header("Control Input Options")]
     [SerializeField] private GameObject keyboardControls;
@@ -17,8 +17,8 @@ public class ControlsMenu : MonoBehaviour
     [SerializeField] private GameObject keyboardBoatControls;
     [SerializeField] private GameObject keyboardIslandControls;
     [Header("First Selected Buttons")] // To make sure gamepad works between menus
-    [SerializeField] private GameObject mainMenuFirstButton;
-    [SerializeField] private GameObject controlsFirstButton;
+    [SerializeField] private GameObject mainMenuFirstButton; // This is also pause menu on pause screen
+    [SerializeField] private GameObject controlsMenuFirstButton;
 
     private bool usingController;
     private System.IDisposable inputListener;
@@ -59,7 +59,8 @@ public class ControlsMenu : MonoBehaviour
 
         controlsMenu.SetActive(true);
 
-        SelectButton(controlsFirstButton);
+        controlsMenuFirstButton.SetActive(true);
+        SelectButton(controlsMenuFirstButton);
     }
 
     public void SwitchGamepadControls()
@@ -75,7 +76,8 @@ public class ControlsMenu : MonoBehaviour
             gamepadIslandControls.SetActive(true);
         }
 
-        SelectButton(controlsFirstButton);
+        controlsMenuFirstButton.SetActive(true);
+        SelectButton(controlsMenuFirstButton);
     }
 
     public void SwitchKeyboardControls()
@@ -91,7 +93,8 @@ public class ControlsMenu : MonoBehaviour
             keyboardIslandControls.SetActive(true);
         }
 
-        SelectButton(controlsFirstButton);
+        controlsMenuFirstButton.SetActive(true);
+        SelectButton(controlsMenuFirstButton);
     }
 
     private void SelectButton(GameObject button)
@@ -105,6 +108,7 @@ public class ControlsMenu : MonoBehaviour
         controlsMenu.SetActive(false);
         mainMenu.SetActive(true);
 
+        mainMenuFirstButton.SetActive(true);
         SelectButton(mainMenuFirstButton);
     }
 }
