@@ -27,6 +27,8 @@ public class WaveSystem : MonoBehaviour, IWaveService
     {
         WaveServiceLocator.Instance?.Register(this);
 
+        UpdateShaders();
+
     }
 
     void OnDisable()
@@ -43,6 +45,14 @@ public class WaveSystem : MonoBehaviour, IWaveService
             return;
 
         time = (float)service.GetCurrentTimeFloatUnscaled();
+    }
+
+    private void UpdateShaders()
+    {
+        Shader.SetGlobalTexture("_g_Ocean_Wavemap", heightMap);
+        Shader.SetGlobalFloat("_g_Ocean_MapScale",mapSideLength);
+        Shader.SetGlobalFloat("_g_Ocean_AmplituteScale",amplitudeScale);
+
     }
 
     public void EvaluateWaves(Vector2 worldPos, float amplitudeMult, out float out_height, out Vector3 out_normal)

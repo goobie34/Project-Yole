@@ -92,6 +92,7 @@ GameObject:
   - component: {fileID: 8618758049637909223}
   - component: {fileID: 7371179968231200644}
   - component: {fileID: 5104180875810172467}
+  - component: {fileID: 1399543399756793306}
   m_Layer: 0
   m_Name: Boat
   m_TagString: Player
@@ -337,6 +338,7 @@ MonoBehaviour:
   sailMomentumForceMult: 8
   Epsion: 0.1
   maxSailMomentumPush: 4
+  rigidbodyWindFrac: 0.1
   windManager: {fileID: 0}
   sailSimulator: {fileID: 0}
   rb: {fileID: 0}
@@ -460,6 +462,9 @@ MonoBehaviour:
   maxSubmersion: 1
   maxSubmersionSpeed: 8
   ropeExtensionSpeedScale: 4.3
+  rudderThresholdHigh: 0.75
+  rudderThresholdLow: 0.25
+  rudderLowestInputDelta: 0.03
   fmodVelocity: 0
   fmodSubmersion: 0
   fmodSubmersionSpeed: 0
@@ -584,6 +589,18 @@ MonoBehaviour:
   minMovementToExitStunned: 0.5
   stunnedExitTimer: 1
   boat_animator: {fileID: 0}
+--- !u!114 &1399543399756793306
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 376179927878851857}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c6961579730ee774fb1f5144c0030fc3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BoatDamageInterface
 --- !u!1 &2231576154536728877
 GameObject:
   m_ObjectHideFlags: 0

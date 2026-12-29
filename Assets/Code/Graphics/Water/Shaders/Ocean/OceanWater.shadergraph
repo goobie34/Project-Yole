@@ -440,6 +440,9 @@
         },
         {
             "m_Id": "b219dde6ce7c43a38668d0a4f3c75158"
+        },
+        {
+            "m_Id": "2df23d583c344967a4bca0d8abc80899"
         }
     ],
     "m_GroupDatas": [
@@ -607,34 +610,6 @@
         {
             "m_OutputSlot": {
                 "m_Node": {
-                    "m_Id": "118b0aabd0c34c909b182e64d4275f3c"
-                },
-                "m_SlotId": 1
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "44427559d9d34c4ba2ba159525cb9f76"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
-                    "m_Id": "118b0aabd0c34c909b182e64d4275f3c"
-                },
-                "m_SlotId": 2
-            },
-            "m_InputSlot": {
-                "m_Node": {
-                    "m_Id": "754ef44a76c84e2f9bf82c80531914ef"
-                },
-                "m_SlotId": 0
-            }
-        },
-        {
-            "m_OutputSlot": {
-                "m_Node": {
                     "m_Id": "1765e05cd9e740b48c5b16e8896d26e1"
                 },
                 "m_SlotId": 0
@@ -714,6 +689,34 @@
                     "m_Id": "d8194321d39f482796d1bb501f9b3ee3"
                 },
                 "m_SlotId": 2
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "2df23d583c344967a4bca0d8abc80899"
+                },
+                "m_SlotId": 1
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "44427559d9d34c4ba2ba159525cb9f76"
+                },
+                "m_SlotId": 0
+            }
+        },
+        {
+            "m_OutputSlot": {
+                "m_Node": {
+                    "m_Id": "2df23d583c344967a4bca0d8abc80899"
+                },
+                "m_SlotId": 2
+            },
+            "m_InputSlot": {
+                "m_Node": {
+                    "m_Id": "754ef44a76c84e2f9bf82c80531914ef"
+                },
+                "m_SlotId": 0
             }
         },
         {
@@ -2284,6 +2287,29 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "02e078dae23743869578647c21020dd2",
+    "m_Id": 2,
+    "m_DisplayName": "Normal",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Normal",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.DynamicVectorMaterialSlot",
     "m_ObjectId": "02f1a910b68c4f6fb4a08c42731aa952",
     "m_Id": 0,
@@ -3043,10 +3069,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1536.7998046875,
-            "y": -2032.800048828125,
-            "width": 208.0003662109375,
-            "height": 278.4000244140625
+            "x": 1376.7999267578125,
+            "y": -2027.9998779296875,
+            "width": 208.0,
+            "height": 278.39990234375
         }
     },
     "m_Slots": [
@@ -3392,8 +3418,8 @@
     "m_ObjectId": "135e5bc3bab2472a9a0e2a9eefe7494b",
     "m_Title": "Wave Foam",
     "m_Position": {
-        "x": 1502.400146484375,
-        "y": 1104.800048828125
+        "x": 1502.4000244140625,
+        "y": 1104.7998046875
     }
 }
 
@@ -4732,6 +4758,47 @@
 {
     "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.SubGraphNode",
+    "m_ObjectId": "2df23d583c344967a4bca0d8abc80899",
+    "m_Group": {
+        "m_Id": ""
+    },
+    "m_Name": "Global Ocean Vertex",
+    "m_DrawState": {
+        "m_Expanded": true,
+        "m_Position": {
+            "serializedVersion": "2",
+            "x": 2605.599853515625,
+            "y": -1791.199951171875,
+            "width": 207.999755859375,
+            "height": 302.4000244140625
+        }
+    },
+    "m_Slots": [
+        {
+            "m_Id": "db6c80f069e244bbb8bfc123b372c8a9"
+        },
+        {
+            "m_Id": "02e078dae23743869578647c21020dd2"
+        }
+    ],
+    "synonyms": [],
+    "m_Precision": 0,
+    "m_PreviewExpanded": true,
+    "m_DismissedVersion": 0,
+    "m_PreviewMode": 0,
+    "m_CustomColors": {
+        "m_SerializableColors": []
+    },
+    "m_SerializedSubGraph": "{\n    \"subGraph\": {\n        \"fileID\": -5475051401550479605,\n        \"guid\": \"c29c5c501052cb4449e76a18f9d9d4bf\",\n        \"type\": 3\n    }\n}",
+    "m_PropertyGuids": [],
+    "m_PropertyIds": [],
+    "m_Dropdowns": [],
+    "m_DropdownSelectedEntries": []
+}
+
+{
+    "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.SubGraphNode",
     "m_ObjectId": "2df451bb4c824760bc5fc749851f745b",
     "m_Group": {
         "m_Id": "be87cb95d1644485bc4911c227d7eff8"
@@ -4816,7 +4883,7 @@
     "m_ObjectId": "2f16ecc8f8434246bd737e0ed32c0016",
     "m_Title": "Depth",
     "m_Position": {
-        "x": -4851.19921875,
+        "x": -4851.19873046875,
         "y": -285.5999755859375
     }
 }
@@ -4913,10 +4980,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1534.4000244140625,
-            "y": -2375.2001953125,
+            "x": 1374.39990234375,
+            "y": -2370.400146484375,
             "width": 208.0,
-            "height": 278.39990234375
+            "height": 278.400146484375
         }
     },
     "m_Slots": [
@@ -5482,7 +5549,7 @@
     "m_Title": "Wave",
     "m_Position": {
         "x": -2344.800048828125,
-        "y": 1004.0001220703125
+        "y": 1004.0003051757813
     }
 }
 
@@ -6343,9 +6410,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 2244.80029296875,
-            "y": -2055.999755859375,
-            "width": 212.799560546875,
+            "x": 2084.800048828125,
+            "y": -2051.19970703125,
+            "width": 212.7998046875,
             "height": 335.9998779296875
         }
     },
@@ -6574,9 +6641,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1924.80029296875,
-            "y": -1719.199951171875,
-            "width": 207.999755859375,
+            "x": 1764.7999267578125,
+            "y": -1714.39990234375,
+            "width": 208.0,
             "height": 326.4000244140625
         }
     },
@@ -6745,8 +6812,8 @@
     "m_ObjectId": "52682b5cf0f0407082a19bd3bcb0382c",
     "m_Title": "Waves",
     "m_Position": {
-        "x": 1508.7998046875,
-        "y": -2436.0
+        "x": 1348.7998046875,
+        "y": -2431.199951171875
     }
 }
 
@@ -8620,7 +8687,7 @@
     "m_Title": "Deptjh Color",
     "m_Position": {
         "x": -2928.00048828125,
-        "y": -369.5999755859375
+        "y": -369.60003662109377
     }
 }
 
@@ -10987,10 +11054,10 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1935.199951171875,
-            "y": -2075.999755859375,
-            "width": 220.00048828125,
-            "height": 326.3997802734375
+            "x": 1775.199951171875,
+            "y": -2071.19970703125,
+            "width": 220.0001220703125,
+            "height": 326.39990234375
         }
     },
     "m_Slots": [
@@ -12503,7 +12570,7 @@
     "m_ObjectId": "be87cb95d1644485bc4911c227d7eff8",
     "m_Title": "Edge",
     "m_Position": {
-        "x": -677.60009765625,
+        "x": -677.6000366210938,
         "y": 1350.400146484375
     }
 }
@@ -13035,9 +13102,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 1539.2001953125,
-            "y": -1718.39990234375,
-            "width": 207.99951171875,
+            "x": 1379.199951171875,
+            "y": -1713.60009765625,
+            "width": 208.0,
             "height": 312.0001220703125
         }
     },
@@ -13904,6 +13971,29 @@
 
 {
     "m_SGVersion": 0,
+    "m_Type": "UnityEditor.ShaderGraph.Vector3MaterialSlot",
+    "m_ObjectId": "db6c80f069e244bbb8bfc123b372c8a9",
+    "m_Id": 1,
+    "m_DisplayName": "Position",
+    "m_SlotType": 1,
+    "m_Hidden": false,
+    "m_ShaderOutputName": "Position",
+    "m_StageCapability": 3,
+    "m_Value": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_DefaultValue": {
+        "x": 0.0,
+        "y": 0.0,
+        "z": 0.0
+    },
+    "m_Labels": []
+}
+
+{
+    "m_SGVersion": 0,
     "m_Type": "UnityEditor.ShaderGraph.CategoryData",
     "m_ObjectId": "dc0745de51fb483ba7577e1ff5e48db1",
     "m_Name": "Water Colors",
@@ -14181,9 +14271,9 @@
         "m_Expanded": true,
         "m_Position": {
             "serializedVersion": "2",
-            "x": 2245.60009765625,
-            "y": -1719.9998779296875,
-            "width": 212.80029296875,
+            "x": 2085.599853515625,
+            "y": -1715.199951171875,
+            "width": 212.800048828125,
             "height": 336.0
         }
     },
