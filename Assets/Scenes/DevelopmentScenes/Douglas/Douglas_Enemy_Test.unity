@@ -254,6 +254,31 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 97a670d1f2281624e92ec31986da7a4e, type: 3}
+--- !u!1 &421543911 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 88a55a8126810ae47836faf942fa5a64, type: 3}
+  m_PrefabInstance: {fileID: 877329031}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &421543912
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 421543911}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06f3bbcde2902e748a5425a49115d9f3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::KrakenAttack
+  warningPrefab: {fileID: 919132149155446097, guid: f2a3f25162a943948aad932171618d99, type: 3}
+  tentaclePrefab: {fileID: 1733203566}
+  spawnRadius: 20
+  spawnHeight: 0
+  minSpawnInterval: 1
+  maxSpawnInterval: 4
+  spawnDelay: 3
+  tentacleLifetime: 2
 --- !u!1001 &497198466
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -551,7 +576,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 88a55a8126810ae47836faf942fa5a64, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 421543912}
   m_SourcePrefab: {fileID: 100100000, guid: 88a55a8126810ae47836faf942fa5a64, type: 3}
 --- !u!1 &894894501
 GameObject:
@@ -1172,6 +1200,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d1bdf402eeeb96e499369e4d4d69e18e, type: 3}
+--- !u!1 &1733203566 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 66b400553cf05094b81db1763d258fb4, type: 3}
+  m_PrefabInstance: {fileID: 1921822437}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1883838256
 PrefabInstance:
   m_ObjectHideFlags: 0
